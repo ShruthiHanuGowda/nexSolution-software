@@ -12,7 +12,7 @@ import { useContext, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 // const ApiURL = constants.API_URL;
 
-export const FormTemplateDetail = (props: any) => {
+const FormTemplateDetail = (props: any) => {
   const { createdVal, detail, setDetail, displayformDetails, formListId, setDisplayFormList, formDetails, setFormDetails }: any = useContext(AppContext);
   const theme = useTheme();
   // State to manage edit mode and form details
@@ -315,3 +315,5 @@ export const FormTemplateDetail = (props: any) => {
     </Grid>
   );
 };
+
+export  default FormTemplateDetail;

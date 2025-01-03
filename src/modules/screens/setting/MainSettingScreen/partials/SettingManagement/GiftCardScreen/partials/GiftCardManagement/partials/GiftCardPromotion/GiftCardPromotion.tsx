@@ -11,7 +11,7 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import { Promotion } from './partials/promotion/promotion';
-export const GiftCardsPromotion = () => {
+const GiftCardsPromotion = () => {
   const { t } = useTranslation();
   const [allpromoteQuery, setAllpromoteQuery] = useState<{
     page: number;
@@ -63,3 +63,5 @@ export const GiftCardsPromotion = () => {
     </>
   );
 };
+
+export default GiftCardsPromotion;

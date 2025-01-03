@@ -12,7 +12,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { PackageSummaryTable } from './partials/PackageSummaryTable/PacakgeSummaryTable';
 
-export const PackageSummary = () => {
+const PackageSummary = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
@@ -116,3 +116,5 @@ export const PackageSummary = () => {
     </>
   );
 };
+
+export default PackageSummary;

@@ -18,7 +18,7 @@ import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
 import { DropMenue } from '@flyksoft/modules/Components';
 import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 
-import { NewGiftPromotion } from '../../../NewGiftPromotion/NewGiftPromotion';
+import NewGiftPromotion from '../../../NewGiftPromotion/NewGiftPromotion';
 
 interface promotionprops {
   data: getAllGiftCardsPromoteResponse['results'];

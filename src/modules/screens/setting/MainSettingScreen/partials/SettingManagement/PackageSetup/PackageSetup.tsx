@@ -1,5 +1,4 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-
 import {
   Body1,
   Body2,
@@ -8,7 +7,7 @@ import { Grid } from '@flyksoft/design/components/importer';
 
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
 
-export const PackageSetup = () => {
+const PackageSetup = () => {
   const matches = useMediaQuery('(min-width:900px)');
 
   return (
@@ -59,3 +58,5 @@ export const PackageSetup = () => {
     </>
   );
 };
+
+export default PackageSetup;

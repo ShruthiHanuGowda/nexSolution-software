@@ -13,7 +13,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { PackageSalesTable } from './partials/PackageSalesTable/PackageSalesTable';
 
-export const PackageSales = () => {
+const PackageSales = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
@@ -94,3 +94,5 @@ export const PackageSales = () => {
     </>
   );
 };
+
+export default PackageSales;

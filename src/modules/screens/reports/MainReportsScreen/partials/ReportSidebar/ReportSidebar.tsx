@@ -11,6 +11,46 @@ export const ReportSideBar = () => {
   const { t } = useTranslation();
   const SideBarItem = [
     {
+      title: t('Customer'),
+      url: 'ROUTES.SETTING_BUSSINES_DETAILS.main.href',
+      disabled: true,
+    },
+    {
+      title: t('Customer Report'),
+      url: ROUTES.REPORTS_CUSTOMER_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Lost Customer Report'),
+      url: ROUTES.REPORTS_LOST_CUSTOMER_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('New Customer Vs Returning Customer Report'),
+      url: ROUTES.REPORTS_NEW_CUSTOMER.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Appointment'),
+      url: 'ROUTES.SETTING_BUSSINES_DETAILS.main.href',
+      disabled: true,
+    },
+    {
+      title: t('Appointment summary Report'),
+      url: ROUTES.REPORTS_APPOINTMENT_SUMMARY_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Booking Percentage Report'),
+      url: ROUTES.REPORTS_BOOKING_PERCENTAGE_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Cancellations & No Shows Report'),
+      url: ROUTES.REPORTS_NO_SHOWS_CUSTOMER.main.href,
+      disabled: false,
+    },
+    {
       title: t('Sale'),
       url: 'ROUTES.SETTING_BUSSINES_DETAILS.main.href',
       disabled: true,

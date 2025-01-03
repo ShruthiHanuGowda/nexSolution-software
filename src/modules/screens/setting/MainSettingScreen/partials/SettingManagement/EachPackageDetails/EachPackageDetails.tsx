@@ -1,12 +1,10 @@
 import { ButtonBase, Skeleton, Stack, useMediaQuery } from '@mui/material';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import { useTheme } from '@mui/system';
 import { useDeletePackage, useGetPackageSettingsDetails } from 'apis/settings/PackageSetup/PackageSetup';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-
+import { Link,  useParams } from 'react-router-dom';
 import { Subtitle3 } from '@flyksoft/design';
 import {
   Body1,
@@ -28,16 +26,12 @@ import { MoreDotsSvg } from '@flyksoft/icons/svg';
 import { DeleteSvg } from '@flyksoft/icons/svg/common/DeleteSvg';
 import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { ROUTES } from '@flyksoft/routes/router';
-
 import { PackageSetupSideBar } from '../PackageSetupSideBar';
 
-export const EachPackageDetails = () => {
+const EachPackageDetails = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
-  const navigate = useNavigate();
   const { id } = useParams();
   const { packageDetail, isLoading } = useGetPackageSettingsDetails(id);
-  const handleDelete = async () => { };
   const {
     deletePackageHandler,
     isLoading: deleteIsLoading,
@@ -262,3 +256,5 @@ export const EachPackageDetails = () => {
     </Grid>
   );
 };
+
+export default EachPackageDetails

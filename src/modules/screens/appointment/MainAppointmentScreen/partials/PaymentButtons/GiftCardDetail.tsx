@@ -14,7 +14,7 @@ import { Body2, InputText } from '@flyksoft/design/components';
 
 import { paymentAtom } from '../PaymentDrawer';
 
-const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
+const GiftCardDetail = ({ onCancel, customerId, remainingBalance, handlePostInfo }) => {
   const [query, setQuery] = useState('');
   const [paymentInfo, setPaymentInfo] = useAtom(paymentAtom);
   const [giftCart, setGiftCart] = useState<{ label: string, id: string }>();
@@ -23,7 +23,7 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
   const { data: customerGifts } = useGetCustomerGifts(customerId, query);
 
   const giftsList =
-    customerGifts?.results?.map((gift) => ({
+    customerGifts?.results?.filter(item => Number(item?.balance) > 0).map((gift) => ({
       label: gift.balance,
       code: gift.code,
       id: gift.id,
@@ -33,6 +33,21 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
     matchFrom: 'any',
     stringify: (option: any) => `${option.label} ${option.code}`,
   });
+
+  const handleSubmit = (giftCart) => {
+    setPaymentInfo({
+      ...paymentInfo,
+      giftCard: {
+        id: giftCart.id,
+        balance: amount,
+      },
+    });
+    // if (amount > remainingBalance) {
+    //   handlePostInfo()
+    // }
+    onCancel();
+  }
+
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 3 }}>
@@ -138,19 +153,9 @@ const GiftCardDetail = ({ onCancel, customerId, handlePostInfo }) => {
           <Button
             sx={{ width: 126 }}
             variant='contained'
-            onClick={() => {
-              setPaymentInfo({
-                ...paymentInfo,
-                giftCard: {
-                  id: giftCart.id,
-                  balance: amount,
-                },
-              });
-              handlePostInfo();
-              onCancel();
-            }}
+            onClick={() => handleSubmit(giftCart)}
           >
-            Pay
+            Submit
           </Button>
         )}
       </Grid>

@@ -9,7 +9,7 @@ import { Filter } from '../EmployeeSalesReport/partials/Filter/Filter';
 
 import { BookingRebookingReportTable } from './partials/BookingRebookingReportTable/BookingRebookingReportTable';
 
-export const BookingRebookingReport = () => {
+const BookingRebookingReport = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
 
@@ -81,3 +81,5 @@ export const BookingRebookingReport = () => {
     </>
   );
 };
+
+export default BookingRebookingReport;

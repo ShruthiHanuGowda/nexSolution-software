@@ -26,7 +26,7 @@ import { useDebounce } from 'react-use';
 import { globalSuccessAtom } from 'store/jotai/globalAtom';
 const SelectAllModal = lazy(() => import('./SelectAllModal'));
 
-export const ServiceEmployee = () => {
+const ServiceEmployee = () => {
   const location = useLocation();
   const segments = location.pathname.split('/');
   const extractedId = segments[segments.length - 2];
@@ -437,3 +437,4 @@ export const ServiceEmployee = () => {
       </Grid></>
   );
 };
+export default ServiceEmployee;

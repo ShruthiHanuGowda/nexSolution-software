@@ -1,13 +1,11 @@
-import { useState } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { OnlineBookingSidebar } from '../OnlineBookingSidebar/OnlineBookingSidebar';
-import { useTheme } from '@mui/system';
 import { OnlineBooking } from './partials/OnlineBooking/OnlineBooking';
-export const SetupIntegration = () => {
+
+const SetupIntegration = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
 
   return (
     <>
@@ -52,3 +50,4 @@ export const SetupIntegration = () => {
     </>
   );
 };
+export default SetupIntegration;

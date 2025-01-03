@@ -394,7 +394,7 @@ export const useGetAllServicesQuery = (query: string) => {
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
     results: TService[];
-  }>(['servicesQuery', query, branchId], () =>
+  }>(['allServicesQuery', query, branchId], () =>
     axios
       .get(`${BASE_URL}/services?query=${query}`, {
         headers: {
@@ -412,7 +412,7 @@ export const useGetAllEmployeeQuery = (query: string) => {
     enableProcessingAndFinishingTime: boolean;
     enableBufferTime: boolean;
     results: TService[];
-  }>(['servicesQuery', query, branchId], () =>
+  }>(['AllEmployeeServicesQuery', query, branchId], () =>
     axios
       .get(`${BASE_URL}/search/employee?query=${query}`, {
         headers: {
@@ -660,7 +660,8 @@ export const useUpdateEmployeesService = () => {
     },
     {
       onSuccess: () => {
-        queryClient.refetchQueries('serviceEmployees');
+        
+        queryClient.refetchQueries('employeeServicesQuery');
         queryClient.refetchQueries('employeeServices');
         setSuccessMessage('Success updated');
       },

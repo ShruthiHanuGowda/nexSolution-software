@@ -19,6 +19,7 @@ export const WorkHoursDateList: FunctionComponent<WorkHoursDateListProps> = (
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   const parsedDate = moment(props.date);
+
   return (
     <>
       <Box

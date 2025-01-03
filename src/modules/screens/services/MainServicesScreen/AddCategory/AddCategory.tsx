@@ -12,7 +12,7 @@ import { Box, Divider, Grid } from '@flyksoft/design/components/importer';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 
-export const AddCategory = () => {
+const AddCategory = () => {
   const theme = useTheme();
   const [catName, setCatName] = useState('');
   const [loading, setLoading] = useState<boolean>(false);
@@ -88,3 +88,5 @@ export const AddCategory = () => {
     </Grid>
   );
 };
+
+export default AddCategory;

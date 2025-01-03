@@ -1,8 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
-
+import { useState } from 'react';
 import { InputText, MenuItem, Select } from '@flyksoft/design/components';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Box, Grid } from '@flyksoft/design/components/importer';
@@ -10,10 +7,9 @@ import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 
 import { BusinessSetupSideBar } from '../../../BusinessSetupSideBar/BusinessSetupSideBar';
 
-export const EditExpense = () => {
+const EditExpense = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
-  const navigate = useNavigate();
   const [listName, setListName] = useState('');
   const [date, setDate] = useState('');
   const [status, setStatus] = useState('');
@@ -220,3 +216,5 @@ export const EditExpense = () => {
     </Grid>
   );
 };
+
+export default EditExpense;

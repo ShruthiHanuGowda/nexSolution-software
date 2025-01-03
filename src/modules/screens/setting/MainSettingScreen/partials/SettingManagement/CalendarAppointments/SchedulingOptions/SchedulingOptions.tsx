@@ -1,24 +1,19 @@
 import { useTranslation } from 'react-i18next';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import { useGetSchedilingOptionsQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
-
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-
 import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
-
 import { AppointmentIncreament } from './partial/AppointmentIncreament/AppointmentIncreament';
 import { BufferTime } from './partial/BufferTime/BufferTime';
 import { PFTime } from './partial/PFTime/PFTime';
-export const SchedulingOptions = () => {
+
+const SchedulingOptions = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
-  const theme = useTheme();
   const {
     data: schedulingOptions,
     isLoading,
-    isError,
   } = useGetSchedilingOptionsQuery();
   return (
     <>
@@ -69,3 +64,5 @@ export const SchedulingOptions = () => {
     </>
   );
 };
+
+export default SchedulingOptions;

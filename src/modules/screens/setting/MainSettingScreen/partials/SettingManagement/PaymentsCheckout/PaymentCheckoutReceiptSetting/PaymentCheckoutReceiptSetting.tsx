@@ -1,18 +1,14 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 import { useTranslation } from 'react-i18next';
-
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-
 import { PaymentCheckoutSidebar } from '../PaymentCheckoutSidebar/PaymentCheckoutSidebar.tsx';
-
 import { Page } from './partials/page/page.tsx';
 
-export const PaymentCheckoutReceiptSetting = () => {
+const PaymentCheckoutReceiptSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const { t } = useTranslation();
+
   return (
     <>
       <Grid
@@ -49,3 +45,4 @@ export const PaymentCheckoutReceiptSetting = () => {
     </>
   );
 };
+export default PaymentCheckoutReceiptSetting;

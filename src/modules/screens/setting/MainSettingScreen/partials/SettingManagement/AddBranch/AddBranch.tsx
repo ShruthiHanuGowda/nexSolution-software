@@ -1,5 +1,4 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useNavigate } from 'react-router-dom';
 
 import { Grid } from '@flyksoft/design/components/importer';
 
@@ -7,9 +6,8 @@ import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideB
 
 import { AddEditBranch } from './partials/Add/AddEditBranch';
 
-export const AddBranch = () => {
+const AddBranch = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const navigate = useNavigate();
 
   return (
     <Grid
@@ -34,9 +32,11 @@ export const AddBranch = () => {
           <BusinessSetupSideBar />
         </Grid>
       )}
-      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12} sx={{   overflow: 'scroll',   height:'calc(100vh - 135px)'}}>
+      <Grid item xl={9.5} lg={8.5} md={9} sm={12} xs={12} sx={{ overflow: 'scroll', height: 'calc(100vh - 135px)' }}>
         <AddEditBranch />
       </Grid>
     </Grid>
   );
 };
+
+export default AddBranch

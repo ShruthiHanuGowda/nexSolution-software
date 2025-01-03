@@ -139,7 +139,7 @@ export const defaultOptionService: OptionService = {
   ],
 };
 export const optionServiceAtom = atom<OptionService>(defaultOptionService);
-export const AddOptionGroup = () => {
+const AddOptionGroup = () => {
   const theme = useTheme();
   const { id } = useParams();
   const { data: serviceCustomization } = useGetServicesCustomization(id!);
@@ -710,3 +710,5 @@ export const AddOptionGroup = () => {
     </Grid>
   );
 };
+
+export default AddOptionGroup;

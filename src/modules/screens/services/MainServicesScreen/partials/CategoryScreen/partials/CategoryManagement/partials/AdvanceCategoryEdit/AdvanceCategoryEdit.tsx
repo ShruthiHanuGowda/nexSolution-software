@@ -13,7 +13,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { localLoadingAtom } from 'store/jotai/globalAtom';
 
-export const AdvanceCategoryEdit = () => {
+const AdvanceCategoryEdit = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const [onlyOnlineBooking, setOnlyOnlineBooking] = useState<boolean>(false);
@@ -102,3 +102,5 @@ export const AdvanceCategoryEdit = () => {
     </>
   );
 };
+
+export default AdvanceCategoryEdit;

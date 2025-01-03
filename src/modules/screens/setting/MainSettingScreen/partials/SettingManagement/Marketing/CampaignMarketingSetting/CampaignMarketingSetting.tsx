@@ -16,7 +16,8 @@ import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 
 import { CampaignInfo } from './partials/CampaignInfo/CampaignInfo';
 import { SendCampaignTime } from './partials/SendCampaignTime/SendCampaignTime';
-export const CampaignMarketingSetting = () => {
+
+const CampaignMarketingSetting = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
@@ -128,3 +129,5 @@ export const CampaignMarketingSetting = () => {
     </>
   );
 };
+
+export default CampaignMarketingSetting;

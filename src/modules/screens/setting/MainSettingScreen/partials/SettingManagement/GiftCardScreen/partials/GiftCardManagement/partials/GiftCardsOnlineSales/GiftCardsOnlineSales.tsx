@@ -11,7 +11,7 @@ import {
   Switch,
 } from '@flyksoft/design/components/importer';
 
-export const GiftCArdsOnlineSales = () => {
+const GiftCArdsOnlineSales = () => {
   const theme = useTheme();
   const [note, setNote] = useState('');
   const { t } = useTranslation();
@@ -259,3 +259,4 @@ export const GiftCArdsOnlineSales = () => {
     </>
   );
 };
+export default GiftCArdsOnlineSales;

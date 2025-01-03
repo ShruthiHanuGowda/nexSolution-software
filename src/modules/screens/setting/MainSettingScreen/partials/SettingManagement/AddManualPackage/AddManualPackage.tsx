@@ -28,7 +28,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { MembershipAndPackageGroupItems } from '@flyksoft/modules/Components/MembershipAndPackageGroupItems/MembershipAndPackageGroupItems';
 import { PackageSetupSideBar } from '../PackageSetupSideBar/PackageSetupSideBar';
-export const AddManualPackage = () => {
+const AddManualPackage = () => {
   const { t } = useTranslation();
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
@@ -366,6 +366,8 @@ export const AddManualPackage = () => {
     </form>
   );
 };
+
+export default AddManualPackage;
 const ErrorTitle = styled('p')({
   color: 'red',
   marginTop: '6px',

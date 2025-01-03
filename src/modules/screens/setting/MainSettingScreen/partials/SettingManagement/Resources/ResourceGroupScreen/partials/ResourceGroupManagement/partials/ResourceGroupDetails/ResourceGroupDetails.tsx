@@ -10,7 +10,7 @@ import { Skeleton } from '@mui/material';
 import { useGetResourceGroupDetails } from 'apis/settings/Resources/Resources';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const ResourceGroupDetails = () => {
+const ResourceGroupDetails = () => {
   const theme = useTheme();
   let { id } = useParams();
   const navigate = useNavigate();
@@ -78,3 +78,4 @@ export const ResourceGroupDetails = () => {
     </>
   );
 };
+export default ResourceGroupDetails;

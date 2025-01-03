@@ -1,9 +1,7 @@
-import { useState } from 'react';
 import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { OnlineBookingSidebar } from '../OnlineBookingSidebar/OnlineBookingSidebar';
-import { useTheme } from '@mui/system';
 import { Restrictions } from './partials/Restrictions/Restrictions';
 import { MultipleServices } from './partials/MultipleServices/MultipleServices';
 import { SingleEmployee } from './partials/SingleEmployee/SingleEmployee';
@@ -11,9 +9,9 @@ import { ShowSection } from './partials/ShowSection/ShowSection';
 import { EmployeeGap } from './partials/EmployeeGap/EmployeeGap';
 import { CollectPhoto } from './partials/CollectPhoto/CollectPhoto';
 import { JoinWaitlist } from './partials/JoinWaitlist/JoinWaitlist';
-export const Preferences = () => {
+
+const Preferences = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
 
   return (
     <>
@@ -64,3 +62,4 @@ export const Preferences = () => {
     </>
   );
 };
+export default Preferences;

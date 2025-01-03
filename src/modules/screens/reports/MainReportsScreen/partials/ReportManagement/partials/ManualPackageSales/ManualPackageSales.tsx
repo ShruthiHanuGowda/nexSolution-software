@@ -9,7 +9,7 @@ import { Filter } from '../ServiceSales/partials/Filter/Filter';
 
 import { ManualPackageSalesTable } from './partials/ManualPackageSalesTable/ManualPackageSalesTable';
 
-export const ManualPackageSales = () => {
+const ManualPackageSales = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
 
@@ -77,3 +77,5 @@ export const ManualPackageSales = () => {
     </>
   );
 };
+
+export default ManualPackageSales;

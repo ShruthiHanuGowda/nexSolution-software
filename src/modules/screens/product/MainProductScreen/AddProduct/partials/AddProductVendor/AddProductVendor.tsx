@@ -14,7 +14,7 @@ import { Body2, Box, Button } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 
-export const AddProductVendor = () => {
+const AddProductVendor = () => {
   const navigate = useNavigate();
 
   const { id } = useParams();
@@ -269,7 +269,7 @@ export const AddProductVendor = () => {
     </form>
   );
 };
-
+export default AddProductVendor;
 const ErrorTitle = styled('p')({
   color: 'red',
   marginTop: '6px',

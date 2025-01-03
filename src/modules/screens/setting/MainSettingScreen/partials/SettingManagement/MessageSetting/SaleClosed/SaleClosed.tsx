@@ -19,7 +19,8 @@ import { useTranslation } from 'react-i18next';
 import { ISendOption } from 'types/ISendOption';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { EmailToCustomerDrawer } from './partial/EmailToCustomerDrawer/EmailToCustomerDrawer';
-export const SaleClosed = () => {
+
+const SaleClosed = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [emailDrawer, setEmailDrawer] = useState(false);
@@ -220,3 +221,4 @@ export const SaleClosed = () => {
     </>
   );
 };
+export default SaleClosed;

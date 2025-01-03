@@ -1,12 +1,9 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-
 import { Grid } from '@flyksoft/design/components';
-
 import { DiscountSidebar } from '../DiscountSidebar';
-
 import { AddDailyDeal } from './AddDailyDeal/AddDailyDeal';
 
-export const AddDailyDealPage = ({ edit }) => {
+const AddDailyDealPage = ({ edit }) => {
   const matches = useMediaQuery('(min-width:900px)');
 
   return (
@@ -40,3 +37,5 @@ export const AddDailyDealPage = ({ edit }) => {
     </>
   );
 };
+
+export default AddDailyDealPage;

@@ -28,7 +28,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { MembershipAndPackageGroupItems } from '@flyksoft/modules/Components/MembershipAndPackageGroupItems/MembershipAndPackageGroupItems';
 import SettingSideBar from './partials/SettingSideBar/SettingSideBar';
 
-export const AddMemberShip = () => {
+const AddMemberShip = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const id = searchParams.get('id');
@@ -380,3 +380,5 @@ export const AddMemberShip = () => {
     </Formik>
   );
 };
+
+export default AddMemberShip;

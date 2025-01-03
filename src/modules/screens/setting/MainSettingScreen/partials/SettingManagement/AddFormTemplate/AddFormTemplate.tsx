@@ -11,7 +11,7 @@ import { useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FormTemplateSideBar } from '../FormTemplateSideBar/FormTemplateSideBar';
 
-export const AddFormTemplate = (props) => {
+const AddFormTemplate = (props) => {
   const navigate = useNavigate();
   const { displayformDetails, displayFormList, setDisplayformDetails, setResultFormData, isFormVisible, setFormVisible }: any = useContext(AppContext);
   const theme = useTheme();
@@ -187,3 +187,5 @@ export const AddFormTemplate = (props) => {
     </>
   );
 };
+
+export default AddFormTemplate;

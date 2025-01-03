@@ -3,7 +3,7 @@ import { Box } from '@flyksoft/design';
 import { ProductListOverview } from './partials/ProductListOverview/ProductListOverview';
 import { ProductListTableAndFilter } from './partials/ProductListTableAndFilter/ProductListTableAndFilter';
 
-export const ProductList = () => {
+const ProductList = () => {
   return (
     <Box
       width={"100%"}
@@ -13,3 +13,4 @@ export const ProductList = () => {
     </Box>
   );
 };
+export default ProductList;

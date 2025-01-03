@@ -20,7 +20,7 @@ import {
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
 import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
 
-export const ServiceEditOnlineBooking = () => {
+const ServiceEditOnlineBooking = () => {
   const theme = useTheme();
 
   const navigate = useNavigate();
@@ -203,3 +203,5 @@ export const ServiceEditOnlineBooking = () => {
     </Grid>
   );
 };
+
+export default ServiceEditOnlineBooking;

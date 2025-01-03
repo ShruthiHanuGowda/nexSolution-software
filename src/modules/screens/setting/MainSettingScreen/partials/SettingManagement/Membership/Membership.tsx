@@ -39,7 +39,7 @@ const periodTextMap = {
   quaterly: 'Every quarter',
 };
 
-export const Membership = () => {
+const Membership = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
@@ -271,3 +271,5 @@ export const Membership = () => {
     </Grid>
   );
 };
+
+export default Membership;

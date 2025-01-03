@@ -11,7 +11,8 @@ import { ROUTES } from '@flyksoft/routes/router';
 
 import { CampaignTable } from '../CampaignTablePage/CampaignTable/CampaignTable';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
-export const EmailAndTextMarketingHome = () => {
+
+const EmailAndTextMarketingHome = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
@@ -109,3 +110,4 @@ export const EmailAndTextMarketingHome = () => {
     </Grid>
   );
 };
+export default EmailAndTextMarketingHome;

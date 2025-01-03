@@ -10,7 +10,6 @@ import { Typography } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
 import { loginResponseAtom } from 'apis/Login/AuthApi';
-import { useMessageSettingsAppointmentBooked } from 'apis/settings/messageSetting/Appointment Booked/UseAppointmentBooked';
 import axios from 'axios';
 import { useAtom, useAtomValue } from 'jotai';
 import { useEffect, useState } from 'react';
@@ -22,14 +21,14 @@ import { Send } from './Send/Send';
 import { CancellationEmailDrawer } from './Send/partials/CancellationEmailDrawer';
 import { CancellationTextDrawer } from './Send/partials/CancellationTextDrawer';
 import { InternalNotificationDrawer } from './Send/partials/InternalNotificationDrawer';
-export const AppointmentCancelled = () => {
+
+const AppointmentCancelled = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [cancelEmailDrawer, setCancelEmailDrawer] = useState<boolean>(false);
   const [cancelTextDrawer, setCancelTextDrawer] = useState<boolean>(false);
   const [internalNotif, setInternalNotif] = useState<boolean>(false);
   const [sendTextDrawer, setSendTextDrawer] = useAtom(sendText);
-  const { data: AppointmentBookedData, isLoading, isFetching, isFetched, refetch: AppointmentBookedDataRefetch } = useMessageSettingsAppointmentBooked()
 
   const loginResponse = useAtomValue(loginResponseAtom);
   const [toggleSelect, setToggleSelect] = useState(false);
@@ -226,3 +225,5 @@ export const AppointmentCancelled = () => {
     </>
   );
 };
+
+export default AppointmentCancelled;

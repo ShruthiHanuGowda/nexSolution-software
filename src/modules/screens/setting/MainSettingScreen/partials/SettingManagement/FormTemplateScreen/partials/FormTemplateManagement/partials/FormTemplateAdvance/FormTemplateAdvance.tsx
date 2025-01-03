@@ -7,7 +7,7 @@ import { useState } from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
-export const FormTemplateAdvance = (props: any) => {
+const FormTemplateAdvance = (props: any) => {
   const theme = useTheme();
   const [value, setValue] = useState('');
   const [isEditing, setIsEditing] = useState(false); // State to toggle editing mode
@@ -88,3 +88,4 @@ export const FormTemplateAdvance = (props: any) => {
     </Grid>
   );
 };
+export default FormTemplateAdvance;

@@ -3,7 +3,8 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { Outlet } from 'react-router-dom';
 import { GiftCardManagement } from './partials/GiftCardManagement/GiftCardManagement';
 import { GiftCardSidebar } from './partials/GiftCardSidebar/GiftCardSidebar';
-export const GiftCardScreen = () => {
+
+ const GiftCardScreen = () => {
   const matches = useMediaQuery('(min-width:900px)');
 
   return (
@@ -39,3 +40,5 @@ export const GiftCardScreen = () => {
     </>
   );
 };
+
+export default GiftCardScreen;

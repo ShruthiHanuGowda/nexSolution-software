@@ -26,7 +26,7 @@ export interface IOnlineBooking {
   directLink: string;
 }
 
-export const ServiceOnlineBooking = () => {
+const ServiceOnlineBooking = () => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { id } = useParams();
@@ -234,3 +234,4 @@ export const ServiceOnlineBooking = () => {
     </Grid>
   );
 };
+export default ServiceOnlineBooking;

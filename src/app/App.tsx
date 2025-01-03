@@ -3,7 +3,6 @@ import AutoPrint from '@flyksoft/modules/Components/AutoPrint';
 import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
 import SuccessSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/SuccessSnakeBars';
 import { router } from '@flyksoft/routes';
-import '@flyksoft/static/index.css';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { ClickToComponent } from 'click-to-react-component';
@@ -12,6 +11,7 @@ import React, { createContext, Suspense, useState } from "react";
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { RouterProvider } from 'react-router-dom';
 import Authentication from './Authentication';
+import '@flyksoft/static/index.css';
 import './index.css';
 // Define the shape of the context
 interface AppContextType {
@@ -99,6 +99,7 @@ export const App: React.FC = () => {
   const [showAddCustomer, setShowAddCustomer] = useState(false);
   const [showDashboardSale, setshowDashboardSale] = useState({ currencyType: "", salesAmount: "" });
   const [query, setQuery] = useState('');
+
   return (
     <AppContext.Provider value={{ showDashboardSale, setshowDashboardSale, query, setQuery, showAddCustomer, setShowAddCustomer, printUpdatedData, setPrintUpdatedData, extractFileURL, setExtractFileURL, originalSubtotal, setOriginalSubtotal, calculatedSubtotal, setCalculatedSubtotal, extractFileName, setExtractFileName, addEmployeeList, setAddEmployeeList, createdVal, setCreatedVal, detail, setDetail, formDetails, setFormDetails, formData, setFormData, resultFormData, setResultFormData, displayFormList, setDisplayFormList, displayformDetails, setDisplayformDetails, formListId, setFormListId, isEditing, setIsEditing, isFormVisible, setFormVisible }}>
       <QueryClientProvider client={queryClient}>

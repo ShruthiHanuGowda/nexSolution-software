@@ -9,7 +9,7 @@ import { Preferences } from './partials/Preferences/Preferences';
 import { Services } from './partials/Services/Services';
 const SideTabs = ['Password', 'Preferences', 'Notifications', 'Services'];
 
-export const UserProfile = () => {
+const UserProfile = () => {
   const [page, setPage] = useState('Password');
   const [username, setUsername] = useState('');
 
@@ -144,3 +144,5 @@ export const UserProfile = () => {
     </Box>
   );
 };
+
+export default UserProfile;

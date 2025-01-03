@@ -18,7 +18,7 @@ import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSi
 import { Send } from './partials/Send/Send';
 import { InternalNotificationDrawer } from './partials/Send/partials/InternalNotificationDrawer';
 
-export const FormSubmitted = () => {
+const FormSubmitted = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [internalDrawer, setInternalDrawer] = useState(false)
@@ -188,3 +188,5 @@ export const FormSubmitted = () => {
     </>
   );
 };
+
+export default FormSubmitted;

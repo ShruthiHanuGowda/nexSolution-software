@@ -48,7 +48,7 @@ export const sendText = atom<{
 
 });
 
-export const ScheduleReschedule = () => {
+const ScheduleReschedule = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [openDrawer, setOpenDrawer] = useState(false);
@@ -56,7 +56,6 @@ export const ScheduleReschedule = () => {
   const [internalDrawerOnlineBooking, setinternalDrawerOnlineBooking] = useState(false);
   const [internalDraweremployeeBooking, setinternalDraweremployeeBooking] = useState(false);
   const [open, setOpen] = useState(false);
-  const [openSendExample, setOpenSendExample] = useState(false);
   const [emailConfirmDrawer, setEmailConfirmDrawer] = useState(false);
   const [textConfirmDrawer, setTextConfirmDrawer] = useState(false);
   const [emailReminder, setEmailReminder] = useState({ show: false, nubmer: 1 });
@@ -676,3 +675,5 @@ export const ScheduleReschedule = () => {
     </>
   );
 };
+
+export default ScheduleReschedule;

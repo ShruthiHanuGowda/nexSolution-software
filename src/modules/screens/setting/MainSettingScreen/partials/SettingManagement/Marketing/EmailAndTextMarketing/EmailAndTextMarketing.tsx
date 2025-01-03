@@ -65,7 +65,7 @@ export const campaignFilterAtom = atom({
   },
 });
 
-export const EmailAndTextMarketing = ({ edit }) => {
+const EmailAndTextMarketing = ({ edit }) => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const navigate = useNavigate();
@@ -271,3 +271,4 @@ export const EmailAndTextMarketing = ({ edit }) => {
     </>
   );
 };
+export default EmailAndTextMarketing;

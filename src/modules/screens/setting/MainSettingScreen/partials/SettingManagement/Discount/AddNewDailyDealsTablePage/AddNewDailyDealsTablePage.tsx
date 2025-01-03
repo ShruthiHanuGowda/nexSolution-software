@@ -6,7 +6,7 @@ import { DiscountSidebar } from '../DiscountSidebar';
 
 import { DailyDealsTablePage } from './DailyDealsTablePage/DailyDealsTablPage';
 
-export const AddNewDailyDealsTablePage = () => {
+const AddNewDailyDealsTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   return (
     <>
@@ -39,3 +39,5 @@ export const AddNewDailyDealsTablePage = () => {
     </>
   );
 };
+
+export default AddNewDailyDealsTablePage;

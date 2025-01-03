@@ -1,8 +1,8 @@
-import { ResourcesSideBar } from '../ResourcesSidebar/ResourcesSidebar';
 import { PageLayout } from '@flyksoft/modules/layouts/PageLayout/PageLayout';
+import { ResourcesSideBar } from '../ResourcesSidebar/ResourcesSidebar';
 import { HomePage } from './partials/HomePage/HomePage';
 
-export const ResourcesHome = () => {
+const ResourcesHome = () => {
   return (
     <>
       <PageLayout
@@ -12,3 +12,4 @@ export const ResourcesHome = () => {
     </>
   );
 };
+export default ResourcesHome

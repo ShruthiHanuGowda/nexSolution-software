@@ -42,7 +42,7 @@ import { useSetAtom } from 'jotai';
 import { globalErrorAtom, globalSuccessAtom } from 'store/jotai/globalAtom';
 import { ProductPurchaseCheckoutModal } from '.';
 
-export const ProductPurchaseCheckout = () => {
+const ProductPurchaseCheckout = () => {
   const [modal, setModal] = useState<boolean>(false);
   const { id } = useParams();
   const [deleteModal, setDeleteModal] = useState<boolean>(false);
@@ -625,3 +625,5 @@ export const ProductPurchaseCheckout = () => {
     </>
   );
 };
+
+export default ProductPurchaseCheckout;

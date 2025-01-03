@@ -15,7 +15,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { BackbarReportTable } from './partials/BackbarReportTable/BackbarReportTable';
 
-export const BackbarReport = () => {
+const BackbarReport = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
@@ -118,3 +118,4 @@ export const BackbarReport = () => {
     </>
   );
 };
+export default BackbarReport;

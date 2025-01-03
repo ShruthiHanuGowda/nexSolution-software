@@ -13,7 +13,7 @@ import {
 import { Divider, Grid } from '@flyksoft/design/components/importer';
 
 
-export const AddProductBrand = () => {
+const AddProductBrand = () => {
   const [brand, setBrand] = useState('');
   const navigate = useNavigate();
   const theme = useTheme();
@@ -75,3 +75,5 @@ export const AddProductBrand = () => {
     </Grid>
   );
 };
+
+export default AddProductBrand;

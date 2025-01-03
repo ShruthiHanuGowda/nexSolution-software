@@ -12,7 +12,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { RefundTable } from './partials/RefundTable/RefundTable';
 
-export const Refund = () => {
+const Refund = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<purchaseReportRequest>({
@@ -120,3 +120,5 @@ export const Refund = () => {
     </>
   );
 };
+
+export default Refund;

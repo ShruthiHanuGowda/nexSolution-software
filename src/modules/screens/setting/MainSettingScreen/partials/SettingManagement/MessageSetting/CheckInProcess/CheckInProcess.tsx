@@ -34,7 +34,7 @@ interface ISendOption {
   Icon: React.ReactNode;
 }
 
-export const CheckInProcess = () => {
+const CheckInProcess = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [open, setOpen] = useState(false);
@@ -45,7 +45,6 @@ export const CheckInProcess = () => {
   const [textNotifyDrawer, setTextNotifyDrawer] = useState(false);
   const [emailNotifyDrawer, setEmailNotifyDrawer] = useState(false);
   const [textMessageCheckedIn, setTextMessageCheckedIn] = useState(false);
-  const [addCustomer, setAddCustomer] = useState(false);
   const [chosenOptions, setChosenOptions] = useState<ISendOption>([]);
   const [showFilter, setShowFilter] = useState(false);
   const [editEmail, setEditEmail] = useState(false);
@@ -572,3 +571,5 @@ export const CheckInProcess = () => {
     </>
   );
 };
+
+export default CheckInProcess;

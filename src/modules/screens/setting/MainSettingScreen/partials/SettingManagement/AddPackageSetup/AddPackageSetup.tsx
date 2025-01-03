@@ -33,7 +33,7 @@ interface IAddPackageSetup {
   edit: boolean;
 }
 
-export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
+const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
   const matches = useMediaQuery('(min-width:900px)');
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -523,6 +523,8 @@ export const AddPackageSetup: React.FC<IAddPackageSetup> = (props) => {
     </form >
   );
 };
+
+export default AddPackageSetup;
 const ErrorTitle = styled('p')({
   color: 'red',
   marginTop: '6px',

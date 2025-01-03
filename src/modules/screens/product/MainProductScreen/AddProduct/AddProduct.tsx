@@ -74,7 +74,7 @@ export const editVendorModalAtom = atom(false);
 export const addVendorModalAtom = atom(false);
 export const deleteVendorModalAtom = atom(false);
 
-export const AddProduct = () => {
+const AddProduct = () => {
   const { t } = useTranslation();
 
   const [loading, setLoading] = useState<boolean>(false);
@@ -1208,6 +1208,7 @@ export const AddProduct = () => {
   );
 };
 
+export default AddProduct;
 const StyledDatePicker = styled(DatePicker)({
   '& .MuiInputBase-root input': {
     padding: '8px',

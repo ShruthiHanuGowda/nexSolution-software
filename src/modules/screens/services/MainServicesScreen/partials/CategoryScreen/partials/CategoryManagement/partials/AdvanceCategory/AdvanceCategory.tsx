@@ -8,7 +8,7 @@ import { EditSvg } from '@flyksoft/icons/svg/common/EditSvg';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@flyksoft/design/hooks/importer';
 
-export const AdvanceCategory = () => {
+const AdvanceCategory = () => {
   const navigate = useNavigate();
   const theme = useTheme();
   return (
@@ -72,3 +72,5 @@ export const AdvanceCategory = () => {
     </Grid>
   );
 };
+
+export default AdvanceCategory;

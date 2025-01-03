@@ -10,27 +10,27 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useParams } from 'react-router-dom';
 
-export const ResourceEditAdvancedPage = () => {
+const ResourceEditAdvancedPage = () => {
   const theme = useTheme();
   const [advancedOpt, setAdvancedOpt] = useState(false);
   let { id } = useParams();
   const navigate = useNavigate();
 
   const {
-    editResourceGroupShowInCalendarHandler, 
+    editResourceGroupShowInCalendarHandler,
     isLoading: editIsLoading,
     isSuccess: editIsSuccess
   } = useEditResourceGroupShowInCalendar(id);
 
   const { data: resourceDetail, isLoading, isSuccess } = useGetResourceGroupDetails(id);
-  
+
   const handleSaveResourceGroup = () => {
     editResourceGroupShowInCalendarHandler(advancedOpt)
   }
 
   useEffect(() => {
     setAdvancedOpt(resourceDetail?.showInCalendar)
-  },[resourceDetail?.showInCalendar])
+  }, [resourceDetail?.showInCalendar])
 
   return (
     <Grid
@@ -57,7 +57,7 @@ export const ResourceEditAdvancedPage = () => {
         </Body2>
       </Grid>
       <Grid item m={2} ml={2}>
-        {isLoading? <Skeleton /> :  <FormControlLabel
+        {isLoading ? <Skeleton /> : <FormControlLabel
           sx={{
             '& .MuiTypography-root': {
               fontSize: '14px',
@@ -97,3 +97,4 @@ export const ResourceEditAdvancedPage = () => {
     </Grid>
   );
 };
+export default ResourceEditAdvancedPage

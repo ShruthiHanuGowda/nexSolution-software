@@ -16,7 +16,7 @@ import { ROUTES } from '@flyksoft/routes/router';
 import { DiscountSidebar } from '../DiscountSidebar';
 import { SharedTable } from '../SharedTable/SharedTable';
 
-export const DiscountTablePage = () => {
+const DiscountTablePage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const matches = useMediaQuery('(min-width:900px)');
@@ -143,3 +143,5 @@ export const DiscountTablePage = () => {
     </>
   );
 };
+
+export default DiscountTablePage;

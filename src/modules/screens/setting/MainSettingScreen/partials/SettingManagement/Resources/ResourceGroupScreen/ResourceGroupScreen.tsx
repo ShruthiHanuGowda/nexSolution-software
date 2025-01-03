@@ -4,7 +4,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { ResourcesSideBar } from '../ResourcesSidebar/ResourcesSidebar';
 import { ResourceGroupManagement } from './partials/ResourceGroupManagement/ResourceGroupManagement';
 
-export const ResourceGroupScreen = () => {
+const ResourceGroupScreen = () => {
   const matches = useMediaQuery('(min-width:900px)');
 
   return (
@@ -40,3 +40,5 @@ export const ResourceGroupScreen = () => {
     </>
   );
 };
+
+export default ResourceGroupScreen;

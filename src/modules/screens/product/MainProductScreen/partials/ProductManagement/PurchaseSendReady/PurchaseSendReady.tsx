@@ -26,7 +26,7 @@ import VendorSection, {
   purchaseVendorErrorAtom,
 } from './partials/VendorSection';
 
-export const PurchaseSendReady = () => {
+const PurchaseSendReady = () => {
   const [address, setAddress] = useState<string>('businessAddress');
   const [purchaseOrder, setPurchaseOrder] = useAtom(purchaseOrderAtom);
   const [, setError] = useAtom(globalErrorAtom);
@@ -333,6 +333,7 @@ export const PurchaseSendReady = () => {
   );
 };
 
+export default PurchaseSendReady;
 const ErrorTitle = styled('p')({
   color: 'red',
   marginTop: '6px',

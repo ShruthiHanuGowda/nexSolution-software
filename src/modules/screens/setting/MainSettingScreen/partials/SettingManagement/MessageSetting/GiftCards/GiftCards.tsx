@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 import { Send } from './partials/Send/Send';
 
-export const GiftCards = () => {
+const GiftCards = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [toggleSelect, setToggleSelect] = useState(false);
@@ -186,3 +186,5 @@ export const GiftCards = () => {
     </>
   );
 };
+
+export default GiftCards;

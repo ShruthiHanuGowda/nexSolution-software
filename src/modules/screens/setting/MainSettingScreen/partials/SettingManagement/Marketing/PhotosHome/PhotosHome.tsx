@@ -1,13 +1,12 @@
 import { Grid } from '@flyksoft/design/components/importer';
 import { Body2 } from '@flyksoft/design/components';
 import { Button } from '@flyksoft/design/components/inputs/Button/Button';
-import { AddSvg } from '@flyksoft/icons/svg';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@flyksoft/routes/router';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { MarketingSidebar } from '../MarketingSidebar/MarketingSidebar';
 
-export const PhotosHome = () => {
+const PhotosHome = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const navigate = useNavigate();
 
@@ -66,3 +65,4 @@ export const PhotosHome = () => {
     </Grid>
   )
 }
+export default PhotosHome

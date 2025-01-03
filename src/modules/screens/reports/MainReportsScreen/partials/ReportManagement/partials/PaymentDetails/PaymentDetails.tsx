@@ -12,7 +12,7 @@ import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from '../ServiceSales/partials/Filter/Filter';
 import { PaymentDetailsTable } from './partials/PaymentDetailsTable/PaymentDetailsTable';
 
-export const PaymentDetails = () => {
+const PaymentDetails = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
   const { t } = useTranslation();
   const [filterValue, setFilerVAlue] = useState<backbarReportRequest>({
@@ -119,3 +119,5 @@ export const PaymentDetails = () => {
     </>
   );
 };
+
+export default PaymentDetails;

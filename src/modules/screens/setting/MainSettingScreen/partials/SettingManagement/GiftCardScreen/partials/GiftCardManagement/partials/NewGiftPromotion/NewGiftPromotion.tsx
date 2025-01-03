@@ -39,14 +39,13 @@ interface NewGiftPromotionProps {
   EditData?: getAllGiftCardsPromoteResponse['results'][0];
   onClose: () => void;
 }
-export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
+const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
   EditData,
   onClose,
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const [startDate, setStartDate] = useState('');
   const navigate = useNavigate();
   const [showArtWork, setShowArtWork] = useState({
     showDialog: false,
@@ -516,3 +515,5 @@ export const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
     </>
   );
 };
+
+export default NewGiftPromotion;

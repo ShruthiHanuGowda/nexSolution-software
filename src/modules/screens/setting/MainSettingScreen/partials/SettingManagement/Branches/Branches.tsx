@@ -1,11 +1,10 @@
 
 import { Grid } from '@flyksoft/design/components/importer';
-
 import { BusinessSetupSideBar } from '../BusinessSetupSideBar/BusinessSetupSideBar';
-
 import useIsSmallScreen from '@flyksoft/modules/screens/setting/useIsSmallScreen';
 import { BranchesContent } from "./BranchesContent";
-export const Branches = () => {
+
+const Branches = () => {
   const isSmallScreen = useIsSmallScreen();
   return (
     <>
@@ -36,3 +35,5 @@ export const Branches = () => {
     </>
   );
 };
+
+export default Branches;  

@@ -4,12 +4,10 @@ import {
 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useNavigate } from 'react-router-dom';
 import { FormTemplateSideBar } from '../FormTemplateSideBar';
 
-export const FormTemplateHome = () => {
+const FormTemplateHome = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const navigate = useNavigate();
   return (
     <>
       <Grid
@@ -57,3 +55,4 @@ export const FormTemplateHome = () => {
     </>
   );
 };
+export default FormTemplateHome;

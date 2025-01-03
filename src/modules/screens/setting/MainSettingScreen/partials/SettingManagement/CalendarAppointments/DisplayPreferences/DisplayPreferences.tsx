@@ -1,24 +1,19 @@
-import { useTranslation } from 'react-i18next';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
-import { useGetBranchDisplayPreferencesQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
-
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { Grid } from '@flyksoft/design/components/importer';
-
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useGetBranchDisplayPreferencesQuery } from 'apis/settings/CalendarAndAppointments/Branch/BranchApi';
+import { useTranslation } from 'react-i18next';
 import { CalendarAppointmentSidebar } from '../CalendarAppointmentSidebar/CalendarAppointmentSidebar';
-
 import { EmployeesOrder } from './partials/EmployeesOrder';
 import { StartOfWeek } from './partials/StartOfWeek/StartOfWeek';
 import { Visiblity } from './partials/Visibility/Visiblity';
 import { VisiblityHours } from './partials/VisibleHours/VisibleHours';
-export const DisplayPreferences = () => {
+
+const DisplayPreferences = () => {
   const matches = useMediaQuery('(min-width:900px)');
-  const theme = useTheme();
   const {
     data: displayPreferences,
     isLoading: displayPerferencesLoading,
-    isError,
   } = useGetBranchDisplayPreferencesQuery();
   const { t } = useTranslation();
   return (
@@ -72,3 +67,5 @@ export const DisplayPreferences = () => {
     </>
   );
 };
+
+export default DisplayPreferences;

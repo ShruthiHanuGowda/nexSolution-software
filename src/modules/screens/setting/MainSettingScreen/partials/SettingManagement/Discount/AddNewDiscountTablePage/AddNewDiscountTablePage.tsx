@@ -1,12 +1,9 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-
 import { Grid } from '@flyksoft/design/components';
-
 import { DiscountSidebar } from '../DiscountSidebar';
-
 import { DiscountTablePage } from './DiscountTablePage/DiscountTablePage';
 
-export const AddNewDiscountTablePage = () => {
+const AddNewDiscountTablePage = () => {
   const matches = useMediaQuery('(min-width:900px)');
   return (
     <>
@@ -39,3 +36,5 @@ export const AddNewDiscountTablePage = () => {
     </>
   );
 };
+
+export default AddNewDiscountTablePage;

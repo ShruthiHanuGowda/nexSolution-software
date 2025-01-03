@@ -7,7 +7,7 @@ import { FormControlLabel, Switch } from '@flyksoft/design/components/importer';
 
 import { MessageSettingSidebar } from '../MessageSettingSidebar/MessageSettingSidebar';
 
-export const AdvancedSettings = () => {
+const AdvancedSettings = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [showEmployeeName, setShowEmployeeName] = useState(false);
@@ -134,3 +134,5 @@ export const AdvancedSettings = () => {
     </>
   );
 };
+
+export default AdvancedSettings;

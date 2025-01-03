@@ -24,7 +24,7 @@ import PaymentIcon from '../../../../../../../../public/PaymentIcon.jpg';
 import PayrollIcon from '../../../../../../../../public/PayrollIcon.jpg';
 import ResourceIcon from '../../../../../../../../public/ResourcesIcon.jpg';
 
-export const SettingHome = () => {
+const SettingHome = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const settingList = [
@@ -308,3 +308,4 @@ export const SettingHome = () => {
     </Grid>
   );
 };
+export default SettingHome;

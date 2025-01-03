@@ -19,7 +19,7 @@ import { useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
 import { globalSuccessAtom } from 'store/jotai/globalAtom';
 
-export const ServiceLocation = () => {
+const ServiceLocation = () => {
   const theme = useTheme();
   const { id } = useParams();
   const { t } = useTranslation();
@@ -185,3 +185,4 @@ export const ServiceLocation = () => {
     </Grid>
   );
 };
+export default ServiceLocation;

@@ -20,7 +20,7 @@ import { RenewalSend } from './partials/RenewalSend/RenewalSend';
 import { StartedSend } from './partials/StartedSend/StartedSend';
 import { SuccessfulSend } from './partials/SuccessfulSend/SuccessfulSend';
 
-export const Memberships = () => {
+const Memberships = () => {
   const matches = useMediaQuery('(min-width:900px)');
   const theme = useTheme();
   const [toggleSelect, setToggleSelect] = useState(false);
@@ -290,3 +290,5 @@ export const Memberships = () => {
     </>
   );
 };
+
+export default Memberships;

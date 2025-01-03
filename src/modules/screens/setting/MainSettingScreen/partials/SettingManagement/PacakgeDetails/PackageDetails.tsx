@@ -50,7 +50,7 @@ function a11yProps(index: number) {
   };
 }
 
-export const PackagDetails = () => {
+const PackagDetails = () => {
   const { t } = useTranslation();
   const [deleteModal, setDeleteModal] = useState(false);
   const DropMenueItems = [
@@ -250,3 +250,4 @@ export const PackagDetails = () => {
     </>
   );
 };
+export default PackagDetails
