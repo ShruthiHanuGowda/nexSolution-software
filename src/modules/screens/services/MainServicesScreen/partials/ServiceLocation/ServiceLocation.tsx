@@ -81,7 +81,7 @@ const ServiceLocation = () => {
     <Grid
       container
       p={2}
-      lg={8}
+      lg={9}
       sx={{
         width: '600px', // Default width for larger screens
         [theme.breakpoints.down('sm')]: {

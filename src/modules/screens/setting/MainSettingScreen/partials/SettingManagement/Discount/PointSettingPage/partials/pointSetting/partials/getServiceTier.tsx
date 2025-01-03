@@ -8,9 +8,9 @@ import { Box, ButtonBase, Grid } from '@flyksoft/design/components/importer';
 import { AddSquare, DeleteSvg } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import SelectServices from '@flyksoft/modules/Components/SelectService/SelectService';
-
 import { useGetServicesQuery } from 'apis/Service/serviceApis';
-import { pointSettingAtom } from '../../pointSetting';
+import { pointSettingAtom } from '../pointSetting';
+
 export const GetServiceTier = () => {
   const boxRef = useRef(null);
   const [service, setService] = useState<string>('');
@@ -29,7 +29,7 @@ export const GetServiceTier = () => {
 
   const handleServiceChange = (value: IOption, srvID: string) => {
     setService(value.name);
-    setPointSettingInfo((prevState) => {
+    setPointSettingInfo((prevState: any) => {
       return {
         ...prevState,
         services: prevState.services.map((srv) => {
@@ -61,7 +61,7 @@ export const GetServiceTier = () => {
   };
 
   const handleAddServiceToPointSettingInfo = () => {
-    setPointSettingInfo((prevState) => {
+    setPointSettingInfo((prevState: any) => {
       return {
         ...prevState,
         services: [
@@ -125,7 +125,7 @@ export const GetServiceTier = () => {
               </Body2>
               {!getServicesLoading && (
                 <SelectServices
-                  inputValue={srv.service.label || t('Select service')}
+                  inputValue={srv.service?.name || t('Select service')}
                   onSelect={(value: any) => handleServiceChange(value, srv.id)}
                   services={serviceList ?? []}
                 />

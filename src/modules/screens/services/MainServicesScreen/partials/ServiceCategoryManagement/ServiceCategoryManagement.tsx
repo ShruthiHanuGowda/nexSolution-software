@@ -156,8 +156,8 @@ export const ServiceCategoryManagement = (props: any) => {
         <Grid mt={3}>
           <Divider />
         </Grid>
-        <Grid container direction='row' mt={4}>
-          <Grid lg={4} container direction='column'>
+        <Grid container justifyContent={'space-between'} direction='row' mt={4}>
+          <Grid lg={3} container direction='column'>
             {
               <Grid container direction='row' mt={4}>
                 <Grid lg={4} container direction='column'>
@@ -189,3 +189,4 @@ export const ServiceCategoryManagement = (props: any) => {
     </>
   );
 };
+

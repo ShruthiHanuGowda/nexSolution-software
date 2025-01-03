@@ -57,7 +57,7 @@ const ServiceOnlineBooking = () => {
     <Grid
       container
       p={2}
-      lg={8}
+      lg={9}
       sx={{
         borderRadius: (theme: any) => theme.spacing(2.5),
         border: (theme: any) => `2px solid ${theme.palette.grey[200]}`,

@@ -10,6 +10,7 @@ import { DownloadSvg, UploadSvg } from '@flyksoft/icons/svg';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 import { CircularProgress } from '@mui/material';
 import { selectedBranchAtom } from 'store/jotai/branch';
+
 const ServiceHome = () => {
   const [uploadLoading, setUploadLoading] = useState<boolean>(false);
   const [downloadLoading, setDownloadLoading] = useState<boolean>(false);
@@ -33,6 +34,7 @@ const ServiceHome = () => {
       setDownloadLoading(false);
     }
   };
+
   return (
     <Grid container p={4} sx={{ position: 'relative' }}>
       <Grid item lg={12}>

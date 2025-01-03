@@ -15,15 +15,17 @@ const SideBarSectionsArray = () => {
   const { isLoading, data } = useGetAllServicesQuery(query);
   const navigate = useNavigate();
   const { t } = useTranslation();
+
   return (
-    <Grid item container alignItems='start' justifyContent='start'
+    <Grid  
       sx={{
         paddingBottom: "50px",
         overflowY: "scroll",
+        padding: "32px 16px",
         // height: 'calc(100vh - 135px)',
       }}
     >
-      <Grid item alignItems='start' justifyContent='start'>
+      <Grid>
         <Button
           sx={{
             borderRadius: (theme) => theme.spacing(1.5),
@@ -80,9 +82,9 @@ const SideBarSectionsArray = () => {
       }
       {!isLoading && data?.results?.map((category) => (
         <SideBarSectionSub
-          key={category.name}
+          key={category.id}
           category={category}
-        ></SideBarSectionSub>
+        />
       ))}
 
     </Grid>

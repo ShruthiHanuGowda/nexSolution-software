@@ -2,6 +2,7 @@ import { ThemeProvider } from '@flyksoft/design/theme';
 import AutoPrint from '@flyksoft/modules/Components/AutoPrint';
 import ErrorSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/ErrorSnakeBars';
 import SuccessSnakeBars from '@flyksoft/modules/Components/ErrorAndSuccessMessages/SuccessSnakeBars';
+import Loading from '@flyksoft/modules/Components/Loading';
 import { router } from '@flyksoft/routes';
 import '@flyksoft/static/index.css';
 import { LocalizationProvider } from '@mui/x-date-pickers';
@@ -12,6 +13,7 @@ import React, { createContext, Suspense, useState } from "react";
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { RouterProvider } from 'react-router-dom';
 import Authentication from './Authentication';
+
 import './index.css';
 // Define the shape of the context
 interface AppContextType {
@@ -111,7 +113,7 @@ export const App: React.FC = () => {
                 <ErrorSnakeBars />
                 <AutoPrint />
                 <SuccessSnakeBars />
-                <Suspense fallback={<div>Loading...</div>}>
+                <Suspense fallback={<Loading />}>
                   <RouterProvider router={router} />
                 </Suspense>
               </LocalizationProvider>
@@ -119,6 +121,7 @@ export const App: React.FC = () => {
           </Authentication>
         </JotaiProvider>
       </QueryClientProvider>
-    </AppContext.Provider>
+    </AppContext.Provider >
   );
 };
+

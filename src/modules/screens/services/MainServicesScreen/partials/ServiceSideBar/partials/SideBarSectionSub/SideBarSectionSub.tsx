@@ -1,6 +1,6 @@
 import Collapse from '@mui/material/Collapse';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { Box } from '@flyksoft/design';
 import { Typography } from '@flyksoft/design/components/dataDisplay/Typography/Typography';
@@ -12,11 +12,10 @@ import { AddProduct, ArrowDown, ArrowUp } from '@flyksoft/icons';
 
 export const SideBarSectionSub = ({ category }) => {
   const [open, setOpen] = useState<boolean>(false);
-  const navigate = useNavigate();
 
   function handleClick() {
     setOpen(!open);
-    navigate(`category/${category.id}/details`);
+    // navigate(`category/${category.id}/details`);
   }
   return (
     <>
@@ -27,7 +26,7 @@ export const SideBarSectionSub = ({ category }) => {
           justifyContent: 'center',
           cursor: 'pointer',
           p: 1,
-          width: '90%'
+
         }}
 
         onClick={handleClick}
