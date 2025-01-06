@@ -91,6 +91,66 @@ export const ReportSideBar = () => {
     //   disabled: false,
     // },
     {
+      title: t('Messaging & Billing Reports'),
+      url: 'ROUTES.SETTING_BUSSINES_DETAILS.main.href',
+      disabled: true,
+    },
+    {
+      title: t('Email Marketting Billing History'),
+      url: ROUTES.REPORTS_EMAIL_MARKETTING_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Text Marketting Billing History'),
+      url: ROUTES.REPORTS_TEXT_MARKETTING_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Inventory Sales'),
+      url: 'ROUTES.SETTING_BUSSINES_DETAILS.main.href',
+      disabled: true,
+    },
+    {
+      title: t('Sales by Brand Report'),
+      url: ROUTES.REPORTS_SALES_BRAND_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Sales by type Report'),
+      url: ROUTES.REPORTS_SALES_TYPE_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Combined Inventory Report'),
+      url: ROUTES.REPORTS_COMBINED_INVENTORY_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Product Inventory'),
+      url: ROUTES.REPORTS_PRODUCT_INVENTORY.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Purchase Details Date Range'),
+      url: ROUTES.PURCHASE_DETAILS_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Stock Value Report On Current Date'),
+      url: ROUTES.STOCK_VALUE_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Item Purchase Details In Date Range'),
+      url: ROUTES.ITEM_PURCHASE_REPORT.main.href,
+      disabled: false,
+    },
+    {
+      title: t('Backbar Report'),
+      url: ROUTES.REPORTS_BACKBAR_REPORT.main.href,
+      disabled: false,
+    },
+    {
       title: t('Days Off'),
       url: ROUTES.REPORTS_DAYS_OFF.main.href,
       disabled: false,
@@ -160,36 +220,11 @@ export const ReportSideBar = () => {
       url: ROUTES.REPORTS_REFUND.main.href,
       disabled: false,
     },
-    {
-      title: t('Inventory'),
-      url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
-      disabled: true,
-    },
-    {
-      title: t('Product Inventory'),
-      url: ROUTES.REPORTS_PRODUCT_INVENTORY.main.href,
-      disabled: false,
-    },
-    {
-      title: t('Purchase Details Date Range'),
-      url: ROUTES.PURCHASE_DETAILS_REPORT.main.href,
-      disabled: false,
-    },
-    {
-      title: t('Stock Value Report On Current Date'),
-      url: ROUTES.STOCK_VALUE_REPORT.main.href,
-      disabled: false,
-    },
-    {
-      title: t('Item Purchase Details In Date Range'),
-      url: ROUTES.ITEM_PURCHASE_REPORT.main.href,
-      disabled: false,
-    },
-    {
-      title: t('Backbar Report'),
-      url: ROUTES.REPORTS_BACKBAR_REPORT.main.href,
-      disabled: false,
-    },
+    // {
+    //   title: t('Inventory'),
+    //   url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
+    //   disabled: true,
+    // },
     {
       title: t('Business'),
       url: ROUTES.REPORTS_MANUAL_PACKAGE_SALES.main.href,
