@@ -74,7 +74,7 @@ const TextMarkettingReport = () => {
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
-              {t('Text Marketting Billing History')}
+              {t('Text Marketing Billing History')}
             </Body2>
             <Box
               sx={{
@@ -102,7 +102,7 @@ const TextMarkettingReport = () => {
               mt: '8px',
             }}
           >
-            {t('Shows the Text Marketting Billing History.')}
+            {t('Shows the Text Marketing Billing History.')}
           </Body2>
         </Grid>
         <Grid lg={12} xs={12} item>

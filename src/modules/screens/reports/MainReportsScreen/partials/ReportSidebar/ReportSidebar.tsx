@@ -96,12 +96,12 @@ export const ReportSideBar = () => {
       disabled: true,
     },
     {
-      title: t('Email Marketting Billing History'),
+      title: t('Email Marketing Billing History'),
       url: ROUTES.REPORTS_EMAIL_MARKETTING_REPORT.main.href,
       disabled: false,
     },
     {
-      title: t('Text Marketting Billing History'),
+      title: t('Text Marketing Billing History'),
       url: ROUTES.REPORTS_TEXT_MARKETTING_REPORT.main.href,
       disabled: false,
     },
