@@ -31,7 +31,6 @@ const Authentication: React.FC<WrapperProps> = ({ children }) => {
           localStorage.removeItem('loginData');
           window.location.href = 'en/auth/login';
         }
-
         if (error.response.status === 410) {
           localStorage.removeItem('loginData');
           window.location.href = 'en/auth/login';

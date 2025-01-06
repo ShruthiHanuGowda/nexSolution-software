@@ -38,7 +38,7 @@ const ServiceDetails = () => {
     <Grid
       container
       p={2}
-      lg={8}
+      lg={9}
       sx={{
         borderRadius: (theme: Theme) => theme.spacing(2.5),
         border: (theme: Theme) => `2px solid ${theme.palette.grey[200]}`,

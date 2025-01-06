@@ -204,21 +204,6 @@ const TimeClock = lazy(() => import('@flyksoft/modules/screens/setting/MainSetti
 const TimeClockTable = lazy(() => import('@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/TimeClockTable/TimeClockTable'));
 const AddToDo = lazy(() => import('@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/ToDoList/partials/AddToDo/AddToDo'));
 
-
-
-
-
-
-// import {
-//   AuthLayout,
-//   ForgotScreen,
-//   LoginScreen,
-//   MainCustomerScreen,
-//   MainDashboardScreen,
-//   MainEmployeesScreen,
-//   MainProductScreen,
-//   MainReportsScreen,
-// } from '@flyksoft/routes';
 const AuthLayout = lazy(() => import('@flyksoft/modules/layouts/AuthLayout/AuthLayout'));
 const ForgotScreen = lazy(() => import('@flyksoft/modules/screens/auth/ForgotScreen/ForgotScreen'));
 const LoginScreen = lazy(() => import('@flyksoft/modules/screens/auth/LoginScreen/LoginScreen'));

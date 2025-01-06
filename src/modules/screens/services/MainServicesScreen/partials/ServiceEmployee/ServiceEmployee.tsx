@@ -1,5 +1,4 @@
 import { Input, Typography, useTheme } from '@mui/material';
-import { useEnableAllServiceEmployees } from 'apis/Employee/EmployeeApis';
 import {
   ServiceEmployeesDetailsResponse,
   useGetAllEmployeeQueryUpdated,
@@ -32,7 +31,7 @@ const ServiceEmployee = () => {
   const extractedId = segments[segments.length - 2];
   const [query, setQuery] = useState('');
   const [openSelectAll, setOpenSelectAll] = useState<boolean>(false);
-  const { dataResult: searchedEmployees, isLoading: isLoadingSearchedEmployees }: any = useGetAllEmployeeQueryUpdated(query, extractedId);   //to search the employee
+  const { dataResult: searchedEmployees }: any = useGetAllEmployeeQueryUpdated(query, extractedId);   //to search the employee
 
 
   const { id } = useParams();
@@ -45,7 +44,6 @@ const ServiceEmployee = () => {
   const [state, setState] = useState<ServiceEmployeesDetailsResponse['results']>([]);
   const [updateList, setUpdateList] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
-  const enableAllService = useEnableAllServiceEmployees(id!);
 
 
 
@@ -180,7 +178,7 @@ const ServiceEmployee = () => {
       <Grid
         container
         p={2}
-        lg={8}
+        lg={9}
         sx={{
           width: '600px', // Default width for larger screens
           [theme.breakpoints.down('sm')]: {
@@ -195,7 +193,8 @@ const ServiceEmployee = () => {
             display: 'flex',           // Use flexbox to align items
             alignItems: 'center',     // Center items vertically
             justifyContent: 'space-between', // Space between items
-            mb: 2                      // Margin at the bottom
+            mb: 2,
+            gap: 2                     // Margin at the bottom
           }}
         >
           <InputText
@@ -225,7 +224,6 @@ const ServiceEmployee = () => {
           <Typography
             fontWeight={600}
             sx={{
-              ml: 2, // Add some left margin for spacing
               color: (theme) => theme.palette.primary.main,
               cursor: 'pointer',
               width: "100px"

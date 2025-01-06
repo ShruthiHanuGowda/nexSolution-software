@@ -47,7 +47,7 @@ export const TopHeader = () => {
         sx={{
           background: (theme) => theme.palette.background.default,
           display: 'flex',
-          pl: 5,
+          pl: 4,
           pr: 4,
           py: 2.5,
           alignItems: 'center',
