@@ -73,6 +73,7 @@ export const AddEmployee = (props) => {
   const { t } = useTranslation();
   const { data: categories } = useFetchCategoriesQuery('employee');
   const { addEmployee, isSuccess, data } = useAddEmployee();
+
   const onSubmit = async (valuestemp, actions) => {
     setLoading(true)
     const values = {
@@ -84,13 +85,13 @@ export const AddEmployee = (props) => {
     if (props.edit) {
       await editEmployee({
         ...values,
-        userType: values.userType.toLowerCase(),
+        userType: values?.userType?.toLowerCase(),
       });
       setLoading(false);
     } else {
       const responseData = await addEmployee({
         ...values,
-        userType: values.userType.toLowerCase(),
+        userType: values?.userType?.toLowerCase(),
       });
       setAddEmployeeList(responseData)
       setLoading(false);
@@ -103,6 +104,7 @@ export const AddEmployee = (props) => {
       resetForm();
     }
   }, [isSuccess]);
+
   const {
     values,
     errors,
@@ -136,6 +138,7 @@ export const AddEmployee = (props) => {
     validationSchema: employeeSchema,
     onSubmit,
   });
+
   useEffect(() => {
     if (props.employeeDetails) {
       // const phone = props.employeeDetails.phone;

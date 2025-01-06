@@ -168,7 +168,7 @@ export const useGetDailyDealDetails = (dailyDealID: string | undefined) => {
 
   const loginResponse = useAtomValue(loginResponseAtom);
   return useQuery(
-    ['daily-deals-details'],
+    ['daily-deals-details', dailyDealID],
     () => {
       if (!loginResponse?.accessToken) {
         throw new Error('Access token is not available');
@@ -191,7 +191,7 @@ export const useEditDailyDeals = () => {
   } = useMutation({
     mutationKey: ['update-daily-deals'],
     mutationFn: (dailyDeal: any) => {
-      const dailyDealTemp = { ...dailyDeal, startDate: dayjs(dailyDeal.startDate).format("YYYY-MM-DD"), expires: { ...dailyDeal.expires, date: dayjs(dailyDeal.expires.date).format("YYYY-MM-DD") } }
+      const dailyDealTemp = { ...dailyDeal, startDate: dayjs(dailyDeal.startDate).format("YYYY-MM-DD"), expires: { ...dailyDeal.expires, date: Boolean(dailyDeal.expires.date) ? dayjs(dailyDeal.expires.date).format("YYYY-MM-DD") : null } }
       return axios.put(`${BASE_URL}/dailyDeals`, dailyDealTemp)
 
     },

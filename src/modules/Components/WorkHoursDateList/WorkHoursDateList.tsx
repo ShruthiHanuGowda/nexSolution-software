@@ -29,6 +29,7 @@ export const WorkHoursDateList: FunctionComponent<
   const [thisDayOnly, setThisDayOnly] = useState<boolean>(false);
   const [open, setOpen] = useState<boolean>(false);
   const { id } = useParams();
+
   const handleOpen = () => {
     if (props?.isOverridden) {
       setOpenOverrideModal(true);

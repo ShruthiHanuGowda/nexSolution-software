@@ -224,10 +224,10 @@ export const expenseSchema = yup.object().shape({
 });
 
 export const timeClockSchema = yup.object().shape({
-  branch: yup.object().shape({
-    id: yup.string().required('Branch ID is required'),
-    name: yup.string().required('Branch name is required'),
-  }),
+  // branch: yup.object().shape({
+  //   id: yup.string().required('Branch ID is required'),
+  //   name: yup.string().required('Branch name is required'),
+  // }),
   employee: yup.object().required('Employee is required'),
   date: yup.string().required('Date is required'),
   clockIn: yup.string().required('Clock-in time is required'),

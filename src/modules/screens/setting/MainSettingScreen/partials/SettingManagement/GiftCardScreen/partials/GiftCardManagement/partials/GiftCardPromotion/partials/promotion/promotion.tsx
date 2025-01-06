@@ -1,3 +1,8 @@
+import { Body2 } from '@flyksoft/design/components';
+import { Box, Grid } from '@flyksoft/design/components/importer';
+import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
+import { DropMenue } from '@flyksoft/modules/Components';
+import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
 import { useTheme } from '@mui/system';
 import {
   deleteGiftCardsPromote,
@@ -10,14 +15,9 @@ import {
   QueryObserverResult,
   RefetchOptions,
   RefetchQueryFilters,
+  useQueryClient,
 } from 'react-query';
-
-import { Body2 } from '@flyksoft/design/components';
-import { Box, Grid } from '@flyksoft/design/components/importer';
-import { DeleteSvg, EditSvg } from '@flyksoft/icons/svg';
-import { DropMenue } from '@flyksoft/modules/Components';
-import AlertModal from '@flyksoft/modules/Components/Share/AlertModal';
-
+import { useNavigate } from 'react-router-dom';
 import NewGiftPromotion from '../../../NewGiftPromotion/NewGiftPromotion';
 
 interface promotionprops {
@@ -30,6 +30,8 @@ interface promotionprops {
 export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [CanEdit, setCanEdit] = useState<{
     showDialog: boolean;
     data: getAllGiftCardsPromoteResponse['results'][0];
@@ -46,6 +48,23 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
     },
   });
   const [CanDelete, setCanDelete] = useState({ showDialog: false, id: '' });
+
+  const handleClose = () => {
+    queryClient.invalidateQueries(['giftCard', 'allGiftCardsPromotion', data])
+    setCanEdit({
+      showDialog: false,
+      data: {
+        id: '',
+        name: '',
+        description: '',
+        value: 0,
+        price: 0,
+        startDate: '',
+        endDate: '',
+      },
+    })
+  }
+
 
   useEffect(() => {
     if (!CanEdit.showDialog) {
@@ -73,20 +92,7 @@ export const Promotion: FC<promotionprops> = ({ data, refetchList }) => {
       {CanEdit.showDialog ? (
         <NewGiftPromotion
           EditData={CanEdit.data}
-          onClose={() =>
-            setCanEdit({
-              showDialog: false,
-              data: {
-                id: '',
-                name: '',
-                description: '',
-                value: 0,
-                price: 0,
-                startDate: '',
-                endDate: '',
-              },
-            })
-          }
+          onClose={handleClose}
         />
       ) : (
         <Grid item display={'flex'} gap={4} flexWrap={'wrap'}>

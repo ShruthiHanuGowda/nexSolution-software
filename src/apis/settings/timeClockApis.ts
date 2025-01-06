@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
 import { getErrorText } from 'helpers/timeclock';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import moment from 'moment';
+import { useEffect, useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from 'react-query';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import {
   timeClockCheckInDetailsAtom,
@@ -15,7 +15,7 @@ import { TTimeClock, TTimeClockInDetails } from 'types/TTimeClock';
 import { BASE_URL } from '@flyksoft/helpers/constants';
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
 
-export const useGetTimeClockCheckPin = () => {
+export const usePostTimeClockCheckPin = () => {
   const setCheckInDetails = useSetAtom(timeClockCheckInDetailsAtom);
   const {
     mutateAsync: checkPin,
@@ -40,6 +40,7 @@ export const useGetTimeClockCheckPin = () => {
     isError,
   };
 };
+
 
 export const useSubmitClock = () => {
   const setAlert = useSetAtom(alertAtom);
