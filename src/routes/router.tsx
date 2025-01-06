@@ -81,7 +81,7 @@ const CustomerReport = lazy(() => import('@flyksoft/modules/screens/reports/Main
 const LostCustomerReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/LostCustomerReport/LostCustomerReport'));
 const AppointmentSummaryReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/AppointmentSummaryReport/AppointmentSummaryReport'));
 const BookingPercentageReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingPercentageReport/BookingPercentageReport'));
-// const NoShowsReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/NoShowsReport/NoShowsReport'));
+const NoShowsReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/NoShowsReport/NoShowsReport'));
 const NewCustomerReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/NewCustomerReport/NewCustomerReport'));
 const ServiceSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ServiceSales/ServiceSales'));
 const AddCategory = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory'));
@@ -2269,10 +2269,10 @@ export const router = createBrowserRouter(
                   path: defineRoutes(ROUTES.REPORTS_BOOKING_PERCENTAGE_REPORT.main.path),
                   element: <BookingPercentageReport />,
                 },
-                // {
-                //   path: defineRoutes(ROUTES.REPORTS_NO_SHOWS_CUSTOMER.main.path),
-                //   element: <NoShowsReport />,
-                // },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_NO_SHOWS_CUSTOMER.main.path),
+                  element: <NoShowsReport />,
+                },
                 {
                   path: defineRoutes(ROUTES.REPORTS_NEW_CUSTOMER.main.path),
                   element: <NewCustomerReport />,
