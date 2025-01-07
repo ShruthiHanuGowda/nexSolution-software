@@ -47,6 +47,7 @@ import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/pa
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
 import CombinedInventoryReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/CombinedInventoryReport/CombinedInventoryReport';
 import EmailMarkettingReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmailMarkettingReport/EmailMarkettingReport';
+import PendingShipmentReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PendingShipmentReport/PendingShipmentReport';
 import SalesBrandReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesBrandReport/EmployeeSalesReport';
 import SalesTypeReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesTypeReport/SalesTypeReport';
 import TextMarkettingReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/TextMarkettingReport/TextMarkettingReport';
@@ -1783,6 +1784,14 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_PENDING_SHIPMENT_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/pending-sales-report',
+      href: accessRoutes('/reports/pending-sales-report'),
+      title: 'Report',
+    },
+  },
 
   REPORTS_COMBINED_INVENTORY_REPORT: {
     main: {
@@ -2314,6 +2323,10 @@ export const router = createBrowserRouter(
                 {
                   path: defineRoutes(ROUTES.REPORTS_SALES_TYPE_REPORT.main.path),
                   element: <SalesTypeReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PENDING_SHIPMENT_REPORT.main.path),
+                  element: <PendingShipmentReport />,
                 },
                 {
                   path: defineRoutes(ROUTES.REPORTS_COMBINED_INVENTORY_REPORT.main.path),

@@ -121,6 +121,11 @@ export const ReportSideBar = () => {
       disabled: false,
     },
     {
+      title: t('Pending Shipment Report'),
+      url: ROUTES.REPORTS_PENDING_SHIPMENT_REPORT.main.href,
+      disabled: false,
+    },
+    {
       title: t('Combined Inventory Report'),
       url: ROUTES.REPORTS_COMBINED_INVENTORY_REPORT.main.href,
       disabled: false,
