@@ -1,16 +1,15 @@
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
-import { useAllGiftCardsPromotion } from 'apis/settings/promotions/useGiftCardsPromotion';
-
 import { Body2 } from '@flyksoft/design/components';
 import { Grid } from '@flyksoft/design/components/importer';
 import { AddSquare } from '@flyksoft/icons/svg';
 import { ClickText } from '@flyksoft/modules/Components/ClickText';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
-
+import { useAllGiftCardsPromotion } from 'apis/settings/promotions/useGiftCardsPromotion';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { Promotion } from './partials/promotion/promotion';
+
 const GiftCardsPromotion = () => {
   const { t } = useTranslation();
   const [allpromoteQuery, setAllpromoteQuery] = useState<{
@@ -23,6 +22,8 @@ const GiftCardsPromotion = () => {
     refetch: refetchList,
     isLoading,
   } = useAllGiftCardsPromotion(allpromoteQuery);
+
+ 
 
   if (isLoading) {
     return <Loading />;

@@ -117,6 +117,8 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     }
   }, [resourceWorkingHoursOfDate]);
 
+  
+
   return (
     <>
       <Box

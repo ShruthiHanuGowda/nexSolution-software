@@ -17,11 +17,13 @@ import {
   useGetWorkingHoursForDate,
 } from 'apis/Employee/EmployeeApis';
 import dayjs from 'dayjs';
+import { useAtomValue } from 'jotai';
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
+import { useQueryClient } from 'react-query';
 import { useParams } from 'react-router';
+import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Shift } from './partials/shift/shift';
-
 
 type ShiftItem = {
   id: string;
@@ -49,6 +51,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   props
 ) => {
   const { id } = useParams();
+  const branchId = useAtomValue(selectedBranchIdAtom);
   const matches = useMediaQuery('(max-width:450px)');
   const {
     handleCreateWorkingHours,
@@ -56,11 +59,12 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     isSuccess,
   } = useCreateWorkingHours(id!, props.date);
   const [shifts, setShifts] = useState<Array<ShiftItem>>([]);
+  const queryClient = useQueryClient();
   const [notWorking, setNotWorking] = useState<boolean>(false);
   const [reason, setReason] = useState<string | null>('');
   const { allShiftsForDate, isLoading, isError } = useGetWorkingHoursForDate(
     id!,
-    props.date
+    props.date,
   );
   const currentDate = new Date();
   const generateRandomId = () => {
@@ -76,9 +80,6 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
     }
 
   }, [props?.isNotWorking, props?.reason]);
-
-
-
 
   useEffect(() => {
     if (allShiftsForDate) {
@@ -125,6 +126,7 @@ export const RepeatingShiftsModal: React.FC<RepeatingShiftsModalProps> = (
   useEffect(() => {
     if (isSuccess) {
       props.onClose();
+      queryClient.invalidateQueries(['workingHoursForDate', props.date, id, branchId]);
     }
   }, [isSuccess]);
 

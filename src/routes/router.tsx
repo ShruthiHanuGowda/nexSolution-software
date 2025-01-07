@@ -2917,10 +2917,11 @@ export const router = createBrowserRouter(
                   path: defineRoutes(
                     ROUTES.SETTING_GIFT_CARD_SCREEN_NEW_GIFT_PROMOTION.main.path
                   ),
-                  element: <NewGiftPromotion onClose={() => { }} />,
+                  element: <NewGiftPromotion />,
                 },
               ],
             },
+
             {
               path: defineRoutes(
                 ROUTES.SETTING_CALENDAR_APPOINTMENT_DISPLAY_PREFERENCES.main

@@ -1,7 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 // import StyledDatePicker from '@flyksoft/modules/Components/StyledDatePicker/StyledDatePicker';
+import { Body2, Box, Button } from '@flyksoft/design/components';
+import { Grid } from '@flyksoft/design/components/importer';
+import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
+import { DeleteSvg } from '@flyksoft/icons/svg';
+import { Loading } from '@flyksoft/modules/Components/Share/Loading';
+import { ROUTES } from '@flyksoft/routes/router';
 import {
   Dialog,
   DialogActions,
@@ -20,13 +25,7 @@ import {
 import { useCreateGiftCardPromotion } from 'apis/settings/promotions/useGiftCardsPromotion';
 import dayjs from 'dayjs';
 import { useFormik } from 'formik';
-
-import { Body2, Box, Button } from '@flyksoft/design/components';
-import { Grid } from '@flyksoft/design/components/importer';
-import { InputText } from '@flyksoft/design/components/inputs/InputText/InputText';
-import { DeleteSvg } from '@flyksoft/icons/svg';
-import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import { ROUTES } from '@flyksoft/routes/router';
+import { useNavigate } from 'react-router-dom';
 
 const StyledDatePicker = styled(DatePicker)({
   flexShrink: 0,
@@ -37,7 +36,7 @@ const StyledDatePicker = styled(DatePicker)({
 });
 interface NewGiftPromotionProps {
   EditData?: getAllGiftCardsPromoteResponse['results'][0];
-  onClose: () => void;
+  onClose?: () => void;
 }
 const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
   EditData,
@@ -45,8 +44,8 @@ const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
 }) => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const navigate = useNavigate();
+  const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const [showArtWork, setShowArtWork] = useState({
     showDialog: false,
     urlSelect: '',
@@ -68,17 +67,24 @@ const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
 
     onSubmit: async (values) => {
       if (EditData) {
-        await UpdateGiftCardPromote(values);
-        onClose();
+        await UpdateGiftCardPromote(values).then(() => {
+          if (onClose) onClose()
+        });
       } else {
-        handleCreateNewGiftCardPromotion(values);
-        onClose();
+        handleCreateNewGiftCardPromotion(values).then(() => {
+          if (onClose) onClose()
+          navigate(
+            ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.href
+          )
+        });
       }
-
     },
 
-    // validationSchema: customerSchema,
   });
+
+  const handleClose = () => {
+    if (onClose) onClose()
+  }
 
   useEffect(() => {
     if (EditData) {
@@ -251,7 +257,7 @@ const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                   },
                 }}
                 name={'startDate'}
-                // value={formik.values.startDate}
+                value={dayjs(formik.values.startDate)}
                 format='YYYY-MM-DD'
                 // defaultValue={formik.values.startDate}
                 onChange={(e: any) => {
@@ -261,20 +267,6 @@ const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                   );
                 }}
               />
-              {/* <Select
-                // onChange={(value) => {
-                //   setStartDate(value);
-                // }}
-                defaultValue='February 6, 2024'
-                fullWidth
-              >
-                {[
-                  { value: 'After 1 month', lable: 'After 1 month' },
-                  { value: 'After 2 month', lable: 'After 2 month' },
-                ].map((i) => (
-                  <MenuItem value={i.value}>{i.lable}</MenuItem>
-                ))}
-              </Select> */}
               <Body2 fontSize={12}>
                 {t('This promotion will be active starting')}
                 {dayjs(formik.values.startDate).format('YYYY-MM-DD')}
@@ -300,34 +292,14 @@ const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
                 }}
                 name={'endDate'}
                 format='YYYY-MM-DD'
-                // value={formik.values.endDate}
-                // defaultValue={formik.values.endDate}
-                // onChange={formik.handleChange}
+                value={dayjs(formik.values.endDate)}
                 onChange={(e: any) => {
                   formik.setFieldValue(
                     'endDate',
-                    dayjs(e).format('DD-MM-YYYY')
+                    dayjs(e).format('YYYY-MM-DD')
                   );
                 }}
-
-              // value={dayjs(formik.values.endDate).format('YYYY-MM-DD')}
-              // onChange={formik.handleChange}
-              // renderInput={(params) => <TextField {...params} />}
               />
-              {/* <Select
-                // onChange={(value) => {
-                //   setStartDate(value);
-                // }}
-                defaultValue='No end date'
-                fullWidth
-              >
-                {[
-                  { value: 'After 1 month', lable: 'After 1 month' },
-                  { value: 'After 2 month', lable: 'After 2 month' },
-                ].map((i) => (
-                  <MenuItem value={i.value}>{i.lable}</MenuItem>
-                ))}
-              </Select> */}
               <Body2 fontSize={12}>
                 {t('This promotion will stay active until')}{' '}
                 {dayjs(formik.values.endDate).format('DD-MM-YYYY')}.
@@ -384,16 +356,15 @@ const NewGiftPromotion: FC<NewGiftPromotionProps> = ({
             <Box sx={{ display: 'flex', justifyContent: 'end', gap: 2, py: 4 }}>
               <Button
                 variant='outlined'
-                onClick={() => {
-                  navigate(ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.href);
-                  onClose();
-                }}
+                onClick={handleClose}
               >
                 {t('Cancel')}
               </Button>
               <Button
                 sx={{ px: 4 }}
                 variant='contained'
+                loading={isLoading}
+                disabled={isLoading}
                 onClick={(e) => {
                   e.preventDefault();
                   formik.handleSubmit();

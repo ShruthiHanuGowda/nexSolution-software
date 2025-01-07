@@ -1,4 +1,3 @@
-import { useTheme } from '@mui/system';
 import { useGetProducts } from 'apis/Product/ProductApi';
 import {
   useAddDailyDeals,
@@ -43,11 +42,11 @@ function CustomTabPanel(props: TabPanelProps) {
 }
 
 export const DailyDealsTablePage = () => {
-  const theme = useTheme();
   const navigate = useNavigate();
   const [openModal, setOpenModal] = useState(false);
   const [value, setValue] = useState(0);
   const [dailyDealInfo, setDailyDealInfo] = useAtom(dailyDealAtom);
+
 
   const { data: Services, isLoading: getServicesLoading } =
     useGetServicesQuery("");
@@ -116,7 +115,7 @@ export const DailyDealsTablePage = () => {
     });
 
     if (dailyDealInfo.edit) {
-      delete dailyDealInfo?.edit;
+      delete dailyDealInfo?.edit;      
       editDailyDealsHandler({
         ...dailyDealInfo,
       });

@@ -64,17 +64,18 @@ export const AddDailyDeal = ({ edit }) => {
   const [startDateSesh, setStartDateSesh] = useState('AM');
   const [expDateHour, setExpDateHour] = useState(0);
   const [expDateMinute, setExpDateMinute] = useState(0);
-  const [expDateSesh, setExpDateSesh] = useState('AM');
+  const [expDateSesh, setExpDateSesh] = useState<string | null>('AM');
   const { branches } = useGetBranches();
   const { id } = useParams();
   const hiddenFileInput = useRef(null);
   const { data: dailyDealDetail, isLoading: getDailyDealsIsLoading } =
     useGetDailyDealDetails(id);
   const uploadImages = useUploadImages();
-  const onSubmit = (values, actions) => {
+  const onSubmit = (values) => {
     setDailyDealInfo({ ...values, edit: !!edit });
     navigate(ROUTES.SETTING_DAILY_DEALS_ADD_TABLE.main.href);
   };
+
   const handleClick = (event) => {
     hiddenFileInput.current.click();
   };
@@ -164,6 +165,7 @@ export const AddDailyDeal = ({ edit }) => {
       setStartDateHour(parseInt(timeSplited[0]));
       setStartDateMinute(parseInt(timeSplited[1]));
 
+
       const expireTime = moment(
         dailyDealDetail?.expires?.time,
         'HH:mm:ss'
@@ -171,7 +173,7 @@ export const AddDailyDeal = ({ edit }) => {
       const expireTimeSplited = expireTime.split(' ');
       const expSplited = expireTimeSplited[0].split(':');
 
-      setExpDateSesh(expireTimeSplited[1].trim());
+      setExpDateSesh(dailyDealDetail?.expires?.isActive ? expireTimeSplited[1].trim() : null);
       setExpDateHour(parseInt(expSplited[0]));
       setExpDateMinute(parseInt(expSplited[1]));
       setImages(dailyDealDetail?.image);

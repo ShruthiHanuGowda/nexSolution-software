@@ -1,4 +1,4 @@
-import { useGetTimeClockCheckPin } from 'apis/settings/timeClockApis';
+import { usePostTimeClockCheckPin } from 'apis/settings/timeClockApis';
 import { FunctionComponent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,9 +12,11 @@ interface Props {
 export const TimeClockInfoGetter: FunctionComponent<Props> = ({
   handleNext,
 }) => {
-  const { checkPin, error, isLoading, isError } = useGetTimeClockCheckPin();
+  const { checkPin, error, isLoading, isError } = usePostTimeClockCheckPin();
   const [pin, setPin] = useState('');
   const { t } = useTranslation();
+
+
   const handleCheckPin = async () => {
     const pinCheckResponse = await checkPin(pin);
     if (pinCheckResponse) {

@@ -697,4 +697,4 @@ const AppointmentBookedPage = () => {
     </>
   );
 };
-export default AppointmentBooked;
+export default AppointmentBookedPage;

@@ -25,6 +25,7 @@ type TimeClockProps =
 
 const TimeClock = () => {
   const [step, setStep] = useState<TimeClockProps>({ type: 'pin' });
+
   const { t } = useTranslation();
   return (
     <Grid

@@ -14,8 +14,8 @@ export const SideBar = ({ children, lean = false, noBorder = false }) => {
         borderTop: 'none',
         flexDirection: 'column',
         overflowX: 'hidden',
-        paddingRight: "0px !important",
-        paddingLeft: "20px"
+        // paddingRight: "0px !important",
+        // paddingLeft: "20px"
       }}
       mt={0}
       p={lean ? 0 : 1}

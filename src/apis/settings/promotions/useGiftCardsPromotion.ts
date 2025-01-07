@@ -1,6 +1,8 @@
 import { alertAtom } from '@flyksoft/modules/layouts/MainLayout/MainLayout';
+import { ROUTES } from '@flyksoft/routes/router';
 import { useSetAtom } from 'jotai';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery } from 'react-query';
+import { useNavigate } from 'react-router-dom';
 import {
   getAllGiftCardsPromote,
   getAllGiftCardsPromoteRequest,
@@ -12,7 +14,7 @@ import {
 } from './getGiftCardsPromotion';
 
 export const useCreateGiftCardPromotion = () => {
-  const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const setAlert = useSetAtom(alertAtom);
   const {
     mutateAsync: handleCreateNewGiftCardPromotion,
@@ -24,14 +26,14 @@ export const useCreateGiftCardPromotion = () => {
       await postNewGiftCardPromote(body);
     },
     onSuccess: () => {
-      queryClient.refetchQueries({
-        queryKey: ['giftCard', 'allGiftCardsPromotion', '1'],
-      });
       setAlert({
         open: true,
         message: `GiftCard Promotion created successfully!`,
         severity: 'success',
       });
+      navigate(
+        ROUTES.SETTING_GIFT_CARD_SCREEN_PROMOTION.main.href
+      )
     },
     onError: (e) => {
       setAlert({
