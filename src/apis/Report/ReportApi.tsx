@@ -104,6 +104,17 @@ export interface salesReportApiRequest {
   staleTime: number
 }
 
+export interface lostCustomerReportApiRequest {
+  lastDays: number,
+}
+
+export interface lostCustomerReportApiResponse {
+  name: string,
+  phone: string,
+  email: string,
+  lastVisit: string
+}
+
 export interface salesReportApiResponse {
   employees: {
     id: string,
@@ -136,6 +147,8 @@ export interface salesReportApiResponse {
   paymentMethods: { amount: string, method: string }[]
 
 }
+
+
 
 export const employeeSalesReportApi = async (query: employeeSalesReportApiRequest, branchId: string): Promise<employeeSalesReportApiResponse> => {
   console.log("filtered date", query)
@@ -177,6 +190,21 @@ export const salesReportApi = async (query: salesReportApiRequest, branchId: str
   }
   return response.data;
 }
+
+export const LostCustomerReportApi = async (query: lostCustomerReportApiRequest, branchId: string): Promise<lostCustomerReportApiResponse> => {
+  const response = await axios.post(`${BASE_URL}/lostCustomerReport`, {
+    ...query, lastDays: (query.lastDays),
+  }, {
+    headers: {
+      branchId
+    }
+  });
+  if (response.status !== 200) {
+    throw new Error(response.statusText);
+  }
+  return response.data;
+}
+
 
 export const salesReportDownloadApi = async (query: salesReportApiRequest, branchId: string): Promise<
   {

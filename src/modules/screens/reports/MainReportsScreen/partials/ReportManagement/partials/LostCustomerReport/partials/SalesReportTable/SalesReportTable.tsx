@@ -7,15 +7,16 @@ import {
   TableHead,
   TableRow,
 } from '@flyksoft/design';
-import { salesReportApiResponse } from 'apis/Report/ReportApi';
+import { lostCustomerReportApiResponse } from 'apis/Report/ReportApi';
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface SalesReportTableProps {
-  data: salesReportApiResponse;
+  data: lostCustomerReportApiResponse;
 }
 export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
   const { t } = useTranslation();
+  console.log("data", data)
   return (
     <TableContainer
       component={Paper}
@@ -76,44 +77,33 @@ export const SalesReportTable: FC<SalesReportTableProps> = ({ data }) => {
             },
           }}
         >
-          {data.employees.length > 0 ? (
-            // <>
-            //   {data.employees.map((row) => (
-            //     <TableRow sx={{ cursor: 'pointer' }} key={row.name}>
-            //       <TableCell scope='row'>{row.name}</TableCell>
-            //       <TableCell scope='row'>{row.serviceCount}</TableCell>
-            //       <TableCell>
-            //         {/* {row.serviceSales} */}
-            //         {(Math.floor((Number(row?.serviceSales)) * 100) / 100).toFixed(2)}
-            //       </TableCell>
-            //       <TableCell>{row.productCount}</TableCell>
-            //       <TableCell>
-            //         {/* {row.productSales} */}
-            //         {(Math.floor((Number(row?.productSales)) * 100) / 100).toFixed(2)}
-            //       </TableCell>
-            //       <TableCell>
-            //         {/* {row.total} */}
-            //         {(Math.floor((Number(row?.total)) * 100) / 100).toFixed(2)}
-            //       </TableCell>
-            //     </TableRow>
-            //   ))}
-            // </>
+          {data?.results?.length > 0 ? (
             <>
-              <TableRow sx={{ cursor: 'pointer' }}>
-                <TableCell>
-                  {"Name"}
-                </TableCell>
-                <TableCell>
-                  {"Phone"}
-                </TableCell>
-                <TableCell>
-                  {"Email"}
-                </TableCell>
-                <TableCell>
-                  {"Last Visit"}
-                </TableCell>
-              </TableRow>
+              {data.results?.map((row) => (
+                <TableRow sx={{ cursor: 'pointer' }} key={row.name}>
+                  <TableCell scope='row'>{row.name}</TableCell>
+                  <TableCell scope='row'>{row.phone}</TableCell>
+                  <TableCell>{row.email}</TableCell>
+                  <TableCell>{row.lastVisit}</TableCell>
+                </TableRow>
+              ))}
             </>
+            // <>
+            //   <TableRow sx={{ cursor: 'pointer' }}>
+            //     <TableCell>
+            //       {"Name"}
+            //     </TableCell>
+            //     <TableCell>
+            //       {"Phone"}
+            //     </TableCell>
+            //     <TableCell>
+            //       {"Email"}
+            //     </TableCell>
+            //     <TableCell>
+            //       {"Last Visit"}
+            //     </TableCell>
+            //   </TableRow>
+            // </>
           ) : (
             <TableRow>
               <TableCell>{t('No sales for the selected period.')}</TableCell>

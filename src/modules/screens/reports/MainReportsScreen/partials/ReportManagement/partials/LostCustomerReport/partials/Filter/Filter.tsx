@@ -1,184 +1,62 @@
+import { Body2, Box, Button, Grid, MenuItem } from '@flyksoft/design';
 import { Select as Select2 } from '@mui/material';
-import { useGetEmployees } from 'apis/Employee/EmployeeApis';
-import { salesReportApiRequest } from 'apis/Report/ReportApi';
-import dayjs from 'dayjs';
-import {
-  Dispatch,
-  FunctionComponent,
-  SetStateAction,
-  useRef,
-  useState
-} from 'react';
+import { lostCustomerReportApiRequest } from 'apis/Report/ReportApi';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  Body2,
-  Box,
-  Button,
-  Grid,
-  MenuItem
-} from '@flyksoft/design';
-import { DateMenu } from './DateMenu';
 interface Props {
-  showDrawer: () => void;
-  setFilerVAlue: Dispatch<SetStateAction<salesReportApiRequest>>;
-  filterValue: salesReportApiRequest;
+  setFilerVAlue: Dispatch<SetStateAction<lostCustomerReportApiRequest>>; // Corrected prop type for filterValue
+  filterValue: lostCustomerReportApiRequest; // Current filterValue
 }
 
-export const Filter: FunctionComponent<Props> = (props) => {
-  const [info, setInfo] = useState<string[]>([]);
-  const [infoName, setInfoName] = useState<string[]>([]);
-  const [date, setDate] = useState<{
-    startDate: any;
-    endDate: string | null;
-  }>({
-    startDate: "",
-    endDate: null,
-  });
-  // const [startDate, setStartDate] = useState(String(dayjs(new Date()).format('YYYY-MM-DD')));
-  // const [endDate, setEndDate] = useState('');
-  const [showFilter, setShowFilter] = useState(false);
-  const { data: employees, isLoading, isError } = useGetEmployees('', false);
-  const boxRef = useRef();
+export const Filter = ({ setFilerVAlue, filterValue }: Props) => {
   const { t } = useTranslation();
-  const datePicker = useRef<HTMLDivElement | null>(null);
+  const [numberRange, setNumberRange] = useState<number | null>(null);
 
-  const handleChangeEmployee = (event: string[]) => {
-    setInfo(event);
-    let name: any[] = [];
-    event.map((id) => {
-      name = [...name, employees?.results.find((item) => item.name === id)?.id];
-    });
-    setInfoName(name);
+  // Generate number range options (1 to 30)
+  const numberOptions = Array.from({ length: 30 }, (_, index) => index + 1);
+
+  const handleGenerateReport = () => {
+    // Update the filterValue with the selected lastDays
+    if (numberRange !== null) {
+      setFilerVAlue({
+        ...filterValue,
+        lastDays: numberRange,
+      });
+    }
   };
 
   return (
-    <Grid
-      container
-      p={2}
-      lg={12}
-      sx={{
-        borderRadius: (theme) => theme.spacing(2.5),
-        border: (theme) => `2px solid ${theme.palette.grey[200]}`,
-        backgroundColor: (theme) => theme.palette.background.paper,
-        width: '100%',
-      }}
-      direction='row'
-      mt={4}
-      mb={2}
-      gap={2}
-    >
+    <Grid container p={2} lg={12} sx={{ borderRadius: 2.5, border: '2px solid #ccc', backgroundColor: '#fff', width: '100%' }} direction='row' mt={4} mb={2} gap={2}>
       <Grid lg={4}>
-        <Box ref={boxRef}>
-          <Body2
-            sx={{
-              color: (theme: any) => theme.palette.text.primary,
-              fontWeight: 600,
-              fontSize: 13,
-            }}
-            mb={1}
-          >
+        <Box>
+          <Body2 sx={{ color: 'text.primary', fontWeight: 600, fontSize: 13 }} mb={1}>
             {t('Lost Days')}
           </Body2>
-
           <Select2
-            onChange={(value: any) => {
-              // alert(value)
-              setDate({ startDate: value.target.value, endDate: null });
+            onChange={(e) => {
+              const value = e.target.value;
+              setNumberRange(value); // Update the selected number range
             }}
-            // placeholder='select Date'
-            ref={datePicker}
-            value={date.startDate ? `${date.startDate}${date.endDate && date.endDate}` : 'Select Date'}
+            value={numberRange ?? 'Select Number'}
             fullWidth
             sx={{ minWidth: '100px' }}
           >
-            <MenuItem value="Select Date" disabled>
-              {t('Select Date')}  {/* Placeholder text */}
+            <MenuItem value="Select Number" disabled>
+              {t('Select Number')}
             </MenuItem>
-            <MenuItem
-              sx={{ display: 'none' }}
-              value={date.startDate + date.endDate}
-            >{`${String(dayjs(date.startDate).format('YYYY-MM-DD')) + String(date.endDate ? ' to ' + dayjs(date.endDate).format('YYYY-MM-DD') : '')}`}</MenuItem>
-
-            {[
-              {
-                value: `${String(dayjs(new Date()).format('YYYY-MM-DD'))}`,
-                lable: `Today(${dayjs(new Date()).format('DD-MM-YYYY')})`,
-              },
-
-              {
-                value: `${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('YYYY-MM-DD')}`,
-                lable: `Yesterday(${dayjs(new Date().getTime() - 24 * 60 * 60 * 1000).format('DD-MM-YYYY')})`,
-              },
-
-              {
-                // value: `${(startDate !== '' && endDate !== '') ? 'Custom Time : ' + String(dayjs(startDate).format('YYYY-MM-DD') + ' to ' + dayjs(endDate).format('YYYY-MM-DD')) : 'Custom Time Period'}`,
-                lable: 'Custom Time Period',
-                value: 'Custom Time Period',
-              },
-            ].map((i) => (
-              <MenuItem
-                value={i.value}
-                onClick={() => {
-                  i.value.startsWith('Custom Time') && setShowFilter(true);
-                }}
-              >
-                {i.lable}
+            {numberOptions.map((num) => (
+              <MenuItem key={num} value={num}>
+                {num}
               </MenuItem>
             ))}
           </Select2>
-
-          {showFilter && (
-            <DateMenu
-              handleClose={() => {
-                setShowFilter(false);
-              }}
-              boxRef={boxRef}
-              menueId='my secondary id'
-              startDate={date.startDate}
-              handleStartDate={(val) => {
-                setDate({ ...date, startDate: val });
-              }}
-              endData={date.endDate ? date.endDate : ''}
-              handleEndData={(val) => {
-                setDate({ ...date, endDate: val });
-                setShowFilter(false);
-              }}
-            />
-          )}
         </Box>
       </Grid>
-      <Grid lg={2.5}>
-        <Body2
-          sx={{
-            marginBottom: '.5rem',
-          }}
-        >
-          &nbsp;
-        </Body2>
-        <Button
-          variant='contained'
-          size='small'
-          onClick={() => {
-            props.setFilerVAlue({
-              ...props.filterValue,
-              employees: infoName,
-              startDate: date.startDate,
-              endDate: date.endDate,
-            });
-          }}
-        >
+      <Grid lg={3} sx={{ pt: "30px" }}>
+        <Button variant='contained' size='small' onClick={handleGenerateReport}>
           {t('Generate')}
         </Button>
-      </Grid>
-      <Grid lg={0.5}>
-        <Body2
-          sx={{
-            marginBottom: '.5rem',
-          }}
-        >
-          &nbsp;
-        </Body2>
       </Grid>
     </Grid>
   );

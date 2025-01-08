@@ -2,49 +2,33 @@ import { Box, Grid, IconButton } from '@flyksoft/design';
 import { Body2 } from '@flyksoft/design/components/dataDisplay/Typography/varients';
 import { DownloadSvg } from '@flyksoft/icons/svg';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
-import {
-  salesReportApiRequest,
-  salesReportDownloadApi,
-} from 'apis/Report/ReportApi';
-import { usesalesReport } from 'apis/Report/useReport';
-import { downloadPDF } from 'helpers/downloadCSV';
+import { lostCustomerReportApiRequest } from 'apis/Report/ReportApi';
+import { useLostCustomerReport } from 'apis/Report/useReport';
 import { useAtomValue } from 'jotai';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectedBranchIdAtom } from 'store/jotai/branch';
 import { Filter } from './partials/Filter/Filter';
-import { FilterDrawer } from './partials/FilterDrawer/FilterDrawer';
 import { SalesReportTable } from './partials/SalesReportTable/SalesReportTable';
 
 const LostCustomerReport = () => {
   const branchId: any = useAtomValue(selectedBranchIdAtom);
-  const [showDrawer, setShowDrawer] = useState(false);
-  const [filterValue, setFilerVAlue] = useState<salesReportApiRequest>({
-    startDate: "",
-    employees: [],
-    includeInactiveEmployees: false,
-    refetchOnWindowFocus: false,
-    staleTime: 0
+  const [filterValue, setFilerVAlue] = useState<lostCustomerReportApiRequest>({
+    lastDays: 0,
   });
 
-  const { data, isLoading, refetch } = usesalesReport(filterValue);
+  const { data, isLoading, refetch } = useLostCustomerReport(filterValue);
   const { t } = useTranslation();
-  const DownloadSaledReport = async () => {
-    const url = await salesReportDownloadApi(filterValue, branchId);
-    url.file && downloadPDF(url.file, 'LostCustomerReport');
-  };
 
-  // Conditionally show loader only if startDate is valid and loading
-  const shouldShowLoader = filterValue.startDate && isLoading;
+  // Refetch data when either filterValue.lastDays or branchId changes
   useEffect(() => {
-    if (filterValue.startDate) {
-      setFilerVAlue((prevFilterValue) => ({
-        ...prevFilterValue,
-        branchId, // Update branchId in filter value
-      }));
-      refetch(); // Trigger refetch when branchId changes
+    if (filterValue.lastDays > 0) {
+      refetch(); // Trigger refetch when lastDays filter is applied
     }
-  }, [branchId, filterValue.startDate, refetch]); // Ensure that refetch is called when branchId changes
+  }, [filterValue.lastDays, branchId, refetch]);
+
+  // Show loader conditionally if filter is set and loading
+  const shouldShowLoader = filterValue.lastDays > 0 && isLoading;
 
   return (
     <>
@@ -70,44 +54,24 @@ const LostCustomerReport = () => {
               flexDirection: 'row',
               justifyContent: 'space-between',
               alignItems: 'center',
-              justifyItems: 'flex-end',
             }}
           >
             <Body2 fontWeight={600} fontSize={20}>
               {t('Lost Customer Report')}
             </Body2>
-            <Box
-              sx={{
-                display: 'flex',
-                gap: 2,
-              }}
-            >
-              {/* <IconButton sx={{ width: '40px', height: '40px' }}>
-                <FlashDiskSvg />
-              </IconButton> */}
-              <IconButton
-                sx={{ width: '40px', height: '40px' }}
-                onClick={DownloadSaledReport}
-              >
+            <Box sx={{ display: 'flex', gap: 2 }}>
+              <IconButton sx={{ width: '40px', height: '40px' }}>
                 <DownloadSvg />
               </IconButton>
             </Box>
           </Box>
-          <Body2
-            mt={2}
-            fontSize={16}
-            fontWeight={600}
-            sx={{
-              color: '#808080',
-              mt: '8px',
-            }}
-          >
+          <Body2 mt={2} fontSize={16} fontWeight={600} sx={{ color: '#808080', mt: '8px' }}>
             {t('Shows the quantities and sales totals of memberships.')}
           </Body2>
         </Grid>
+
         <Grid lg={12} xs={12} item>
           <Filter
-            showDrawer={() => setShowDrawer(true)}
             setFilerVAlue={setFilerVAlue}
             filterValue={filterValue}
           />
@@ -118,29 +82,15 @@ const LostCustomerReport = () => {
             <Loading />
           </Grid>
         ) : (
-          <>
-            <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
-              {/* <Hidden lgDown> */}
-              <Box sx={{ flex: 1 }}>
-                {data && <SalesReportTable data={data} />}
-              </Box>
-              {/* </Hidden> */}
-            </Grid>
-          </>
+          <Grid lg={12} xs={12} sx={{ width: '100%' }} item>
+            <Box sx={{ flex: 1 }}>
+              {data && <SalesReportTable data={data} />}
+            </Box>
+          </Grid>
         )}
-
-        {/* <Grid lg={12} xs={12} item>
-          {!isLoading ? (data && <AllServiceCards data={data} />) : <Loading></Loading>}
-
-        </Grid> */}
       </Grid>
-      <FilterDrawer
-        open={showDrawer}
-        onClose={() => setShowDrawer(false)}
-        setFilerVAlue={setFilerVAlue}
-        filterValue={filterValue}
-      />
     </>
   );
 };
+
 export default LostCustomerReport;
