@@ -11,6 +11,7 @@ import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { ROUTES } from '@flyksoft/routes/router';
 
 import AddBalanceModal from './AddBalanceModal';
+import { showNumber } from 'helpers/methods';
 
 export const CustomerDetailsProfile = () => {
   const [customerDetailsHeight, setCustomerDetailsHeight] = useState<
@@ -258,7 +259,7 @@ export const CustomerDetailsProfile = () => {
             <Body1
               sx={{ fontSize: { lg: '14px', xs: '14px' }, fontWeight: 500 }}
             >
-              {customerSummary?.points}
+              {showNumber(Number(customerSummary?.points))}
             </Body1>
           </Box>
         </Box>

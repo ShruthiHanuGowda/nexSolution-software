@@ -1,9 +1,12 @@
 import { Box } from '@flyksoft/design';
-
-import { ForgotPasswordForm } from './partials';
-import { AdminManagmentResend } from './partials';
+import { useTheme } from '@mui/material/styles';
+import { useMediaQuery } from '@mui/system';
+import { AdminManagmentResend, ForgotPasswordForm } from './partials';
 
 const ForgotScreen = () => {
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+
   return (
     <Box
       sx={{
@@ -12,7 +15,7 @@ const ForgotScreen = () => {
       }}
     >
       <ForgotPasswordForm />
-      <AdminManagmentResend />
+      {!isSmallScreen && <AdminManagmentResend />}
     </Box>
   );
 };

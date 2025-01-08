@@ -34,6 +34,7 @@ const GiftCardDetail = ({ onCancel, customerId, remainingBalance, handlePostInfo
     stringify: (option: any) => `${option.label} ${option.code}`,
   });
 
+
   const handleSubmit = (giftCart) => {
     setPaymentInfo({
       ...paymentInfo,
@@ -42,9 +43,14 @@ const GiftCardDetail = ({ onCancel, customerId, remainingBalance, handlePostInfo
         balance: amount,
       },
     });
-    // if (amount > remainingBalance) {
-    //   handlePostInfo()
-    // }
+    if (Number(amount) > Number(remainingBalance) || Number(amount) == Number(remainingBalance)) {
+      handlePostInfo({
+        giftCard: {
+          id: giftCart.id,
+          balance: amount,
+        }
+      })
+    }
     onCancel();
   }
 

@@ -6,6 +6,7 @@ import { AdminManagmentRequest, LoginForm } from './partials';
 const LoginScreen = () => {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+
   return (
     <Box
       sx={{
@@ -17,7 +18,7 @@ const LoginScreen = () => {
         height: isSmallScreen ? '85vh' : '100vh',
       }}
     >
-      <AdminManagmentRequest />
+      {!isSmallScreen && <AdminManagmentRequest />}
       <LoginForm />
     </Box>
   );

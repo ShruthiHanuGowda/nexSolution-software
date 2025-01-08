@@ -274,6 +274,7 @@ const fetchVendorProducts = async (
   }
   return response.json() as Promise<GetVendorProductsListResponse>;
 };
+
 export const useGetVendorProducts = (
   vendorId: string,
   page: number,
