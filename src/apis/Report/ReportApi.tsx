@@ -109,6 +109,7 @@ export interface lostCustomerReportApiRequest {
 }
 
 export interface lostCustomerReportApiResponse {
+  results: any;
   name: string,
   phone: string,
   email: string,
