@@ -1,24 +1,18 @@
-import { FC, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import Visibility from '@mui/icons-material/Visibility';
 import { DashBoardTopEmployeesResult } from 'apis/Dashboard/DashboardApi';
 import dayjs from 'dayjs';
+import { FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
-  ButtonBase,
-  Caption,
   Paper,
-  Rating,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
-  TableRow,
+  TableRow
 } from '@flyksoft/design';
-import { EmptyStarSvg, FillStarSvg } from '@flyksoft/icons/index';
 
-import { BestEmployeeMoreDetailsDrawer } from './partials';
 
 const rows = [
   {
@@ -96,18 +90,18 @@ export const DashboardBestEmployeesTable: FC<{
           }}
         >
           <TableRow>
-            <TableCell>{t('Service User')}</TableCell>
+            <TableCell>{t('Customer')}</TableCell>
             <TableCell sx={{ textAlign: 'center' }}>
-              {t('Hired Date')}
+              {t('Type')}
             </TableCell>
             <TableCell sx={{ textAlign: 'center' }}>
-              {t('Hours of Work')}
+              {t('Date')}
             </TableCell>
             <TableCell sx={{ textAlign: 'center' }}>
-              {t('Services Done')}
+              {t('Amount')}
             </TableCell>
-            <TableCell sx={{ textAlign: 'center' }}>{t('Rate')}</TableCell>
-            <TableCell>{t('Details')}</TableCell>
+            {/* <TableCell sx={{ textAlign: 'center' }}>{t('Rate')}</TableCell>
+            <TableCell>{t('Details')}</TableCell> */}
           </TableRow>
         </TableHead>
         <TableBody
@@ -120,22 +114,22 @@ export const DashboardBestEmployeesTable: FC<{
             },
           }}
         >
-          {data.results.map((row) => (
-            <TableRow
-              key={row.id}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-            >
-              <TableCell scope='row'>{row.name}</TableCell>
-              <TableCell sx={{ textAlign: 'center' }}>
-                {dayjs(row.createdAt).format('DD-MM-YYYY')}
-              </TableCell>
-              <TableCell sx={{ textAlign: 'center' }}>
-                {row.hoursOfWork}
-              </TableCell>
-              <TableCell sx={{ textAlign: 'center' }}>
-                {row.servicesDone}
-              </TableCell>
-              <TableCell sx={{ textAlign: 'center' }}>
+          {/* {data.results.map((row) => ( */}
+          <TableRow
+            key={"id"}
+            sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+          >
+            <TableCell scope='row'>{"Customer"}</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {dayjs("Type").format('DD-MM-YYYY')}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Date"}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Amount"}
+            </TableCell>
+            {/* <TableCell sx={{ textAlign: 'center' }}>
                 <Rating
                   name='simple-controlled'
                   value={5}
@@ -175,9 +169,69 @@ export const DashboardBestEmployeesTable: FC<{
                   }
                   data={openEmployeeMoreDetailsDrawer.data}
                 />
-              </TableCell>
-            </TableRow>
-          ))}
+              </TableCell> */}
+          </TableRow>
+          <TableRow
+            key={"id"}
+            sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+          >
+            <TableCell scope='row'>{"Customer"}</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {dayjs("Type").format('DD-MM-YYYY')}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Date"}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Amount"}
+            </TableCell>
+          </TableRow>
+          <TableRow
+            key={"id"}
+            sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+          >
+            <TableCell scope='row'>{"Customer"}</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {dayjs("Type").format('DD-MM-YYYY')}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Date"}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Amount"}
+            </TableCell>
+          </TableRow>
+          <TableRow
+            key={"id"}
+            sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+          >
+            <TableCell scope='row'>{"Customer"}</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {dayjs("Type").format('DD-MM-YYYY')}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Date"}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Amount"}
+            </TableCell>
+          </TableRow>
+          <TableRow
+            key={"id"}
+            sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+          >
+            <TableCell scope='row'>{"Customer"}</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {dayjs("Type").format('DD-MM-YYYY')}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Date"}
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              {"Amount"}
+            </TableCell>
+          </TableRow>
+          {/* ))} */}
         </TableBody>
       </Table>
     </TableContainer>

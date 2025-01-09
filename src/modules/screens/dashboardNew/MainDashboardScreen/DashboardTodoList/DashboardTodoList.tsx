@@ -1,12 +1,11 @@
-import ArrowDownIcon from '@mui/icons-material/ArrowDropDown';
-import { Select } from '@mui/material';
+import { Box, Divider, Overline, Subtitle2, Subtitle3 } from '@flyksoft/design';
+import { ArrowLeft, ArrowRight } from '@flyksoft/icons/svg';
+import AddIcon from '@mui/icons-material/Add';
+import { Hidden, IconButton } from '@mui/material';
 import { useGetTodos } from 'apis/Dashboard/DashboardApi';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { Box, Divider, MenuItem, Subtitle2 } from '@flyksoft/design';
-
 import { TodoListCard } from './TodoListCard';
 
 export const DashboardTodoList = () => {
@@ -33,9 +32,9 @@ export const DashboardTodoList = () => {
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         p: { lg: 4, xs: 2 },
         pt: { lg: 4, xs: 3 },
-        pb: 5,
+        // pb: 5,
         flex: 1,
-        height: { lg: '687px', xs: '610px' },
+        height: '100vh',
         overflow: 'auto',
       }}
     >
@@ -44,13 +43,28 @@ export const DashboardTodoList = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          pb: 4,
+          // pb: 4,
         }}
       >
         <Subtitle2 sx={{ color: (theme) => theme.palette.primary.main }}>
-          {t('To-Do-List')}
+          {t('Appointments')}
         </Subtitle2>
-        <Select
+        <IconButton
+          sx={{
+            backgroundColor: (theme) => theme.palette.primary.main,
+            color: 'white',
+            '&:hover': {
+              backgroundColor: (theme) => theme.palette.primary.dark,
+            },
+            borderRadius: '40%',
+            p: 1.5, // Adjust padding for the icon button
+          }}
+        // onClick={handleAddTodoClick}
+        >
+          <AddIcon />
+        </IconButton>
+
+        {/* <Select
           IconComponent={ArrowDownIcon}
           defaultValue={'Month'}
           onChange={(e) => {
@@ -97,7 +111,24 @@ export const DashboardTodoList = () => {
               {option.label}
             </MenuItem>
           ))}
-        </Select>
+        </Select> */}
+      </Box>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <ArrowLeft />
+        <Hidden lgDown>
+          <Subtitle3>
+            {dayjs(query.startDate).format('ll')} -{' '}
+            {dayjs(query.endDate).format('ll')}{' '}
+          </Subtitle3>
+        </Hidden>
+        <Hidden lgUp>
+          <Overline>
+            {dayjs(query.startDate).format('ll')} -{' '}
+            {dayjs(query.endDate).format('ll')}{' '}
+          </Overline>
+        </Hidden>
+        <ArrowRight />
+        {/* View All */}
       </Box>
       <Divider
         sx={{

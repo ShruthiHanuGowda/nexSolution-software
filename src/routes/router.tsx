@@ -27,7 +27,7 @@ import {
 } from '@flyksoft/modules/screens/customer/CustomerDetailsScreen/partials/CustomerDetailsBox/partials';
 
 
-const UserProfile = lazy(() => import('@flyksoft/modules/screens/dashboard/MainDashboardScreen/UserProfile/UserProfile'));
+const UserProfile = lazy(() => import('@flyksoft/modules/screens/dashboardNew/MainDashboardScreen/UserProfile/UserProfile'));
 
 import { EmployeeInfo } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials';
 import { AddEmployee } from '@flyksoft/modules/screens/employees/MainEmployeesScreen/partials/EmployeeManegment/partials/AddEmployee';
@@ -209,7 +209,7 @@ const AuthLayout = lazy(() => import('@flyksoft/modules/layouts/AuthLayout/AuthL
 const ForgotScreen = lazy(() => import('@flyksoft/modules/screens/auth/ForgotScreen/ForgotScreen'));
 const LoginScreen = lazy(() => import('@flyksoft/modules/screens/auth/LoginScreen/LoginScreen'));
 const MainCustomerScreen = lazy(() => import('@flyksoft/modules/screens/customer/MainCustomerScreen/MainCustomerScreen'));
-const MainDashboardScreen = lazy(() => import('@flyksoft/modules/screens/dashboard/MainDashboardScreen/MainDashboardScreen'));
+const MainDashboardScreen = lazy(() => import('@flyksoft/modules/screens/dashboardNew/MainDashboardScreen/MainDashboardScreen'));
 const MainEmployeesScreen = lazy(() => import('@flyksoft/modules/screens/employees/MainEmployeesScreen/MainEmployeesScreen'));
 const MainProductScreen = lazy(() => import('@flyksoft/modules/screens/product/MainProductScreen/MainProductScreen'));
 const MainReportsScreen = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/MainReportsScreen'));

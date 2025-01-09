@@ -1,6 +1,7 @@
 import { Grid } from '@flyksoft/design';
 import { DashboardBestEmployees } from './DashboardBestEmployees';
 import { DashboardClientInfo } from './DashboardClientInfo';
+import { DashboardClientInfos } from './DashboardClientInfoNew';
 import { DashboardTodoList } from './DashboardTodoList';
 const MainDashboardScreen = () => {
   return (
@@ -29,6 +30,9 @@ const MainDashboardScreen = () => {
         </Grid>
         <Grid item lg={5} xs={12}>
           <DashboardTodoList />
+        </Grid>
+        <Grid item lg={7} xs={12}>
+          <DashboardClientInfos />
         </Grid>
       </Grid>
       {/* <Grid

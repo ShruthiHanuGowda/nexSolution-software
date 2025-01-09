@@ -1,11 +1,9 @@
-import { Body2, Box, H5, Hidden, Overline, Subtitle3 } from '@flyksoft/design';
-import { ArrowLeft, ArrowRight } from '@flyksoft/icons/index';
+import { Body2, Box, H5, Hidden } from '@flyksoft/design';
 import { Loading } from '@flyksoft/modules/Components/Share/Loading';
 import { useGetTopEmployees } from 'apis/Dashboard/DashboardApi';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DshboardBestEmployeesTabelMobile } from './partials';
 import { DashboardBestEmployeesTable } from './partials/DashboardBestEmployeesTable';
 
 export const DashboardBestEmployees = () => {
@@ -42,6 +40,7 @@ export const DashboardBestEmployees = () => {
         border: (theme) => `1px solid ${theme.palette.grey[300]}`,
         p: { xs: 2, lg: 4 },
         pr: { xs: 1, lg: 8 },
+        height: '100%',
       }}
     >
       <Box
@@ -53,14 +52,14 @@ export const DashboardBestEmployees = () => {
         }}
       >
         <Hidden lgDown>
-          <H5 sx={{ fontWeight: '600' }}>{t('The Best Employees')}</H5>
+          <H5 sx={{ fontWeight: '600' }}>{t('Transaction History')}</H5>
         </Hidden>
         <Hidden lgUp>
           <Body2 sx={{ fontWeight: '600' }}>{t('The Best Employees')}</Body2>
         </Hidden>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <ArrowLeft />
+          {/* <ArrowLeft />
           <Hidden lgDown>
             <Subtitle3>
               {dayjs(query.startDate).format('ll')} -{' '}
@@ -74,7 +73,8 @@ export const DashboardBestEmployees = () => {
             </Overline>
           </Hidden>
 
-          <ArrowRight />
+          <ArrowRight /> */}
+          View All
         </Box>
       </Box>
       <Hidden lgDown>
@@ -87,9 +87,9 @@ export const DashboardBestEmployees = () => {
             gap: 2,
           }}
         >
+          {/* <DshboardBestEmployeesTabelMobile />
           <DshboardBestEmployeesTabelMobile />
-          <DshboardBestEmployeesTabelMobile />
-          <DshboardBestEmployeesTabelMobile />
+          <DshboardBestEmployeesTabelMobile /> */}
         </Box>
       </Hidden>
     </Box>
