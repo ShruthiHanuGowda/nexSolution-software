@@ -22,6 +22,9 @@ import {
   GiftcardUsageResponse,
   itemPurchaseReportApi,
   itemPurchaseReportResponse,
+  LostCustomerReportApi,
+  lostCustomerReportApiRequest,
+  lostCustomerReportApiResponse,
   membershipCancelReportApi,
   membershipCancelReportResponse,
   membershipReportApi,
@@ -323,11 +326,21 @@ export const useserviceGiftCard = (
 
 
 export const usesalesReport = (data: salesReportApiRequest, options?: any) => {
-  console.log("sales payload data", data)
   const branchId = useAtomValue(selectedBranchIdAtom);
   const result = useQuery<salesReportApiResponse>(
     ['reports', 'salesReport', data, branchId],
     async () => await salesReportApi(data, branchId ?? ''),
+    options
+  );
+  return result;
+};
+
+export const useLostCustomerReport = (data: lostCustomerReportApiRequest, options?: any) => {
+  console.log("sales payload data", data)
+  const branchId = useAtomValue(selectedBranchIdAtom);
+  const result = useQuery<lostCustomerReportApiResponse>(
+    ['reports', 'lostCustomerReport', data, branchId],
+    async () => await LostCustomerReportApi(data, branchId ?? ''),
     options
   );
   return result;

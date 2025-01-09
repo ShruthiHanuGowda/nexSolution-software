@@ -45,6 +45,12 @@ const ProductPurchaseCheckout = lazy(() => import('@flyksoft/modules/screens/pro
 
 import { Products } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/Products';
 import { PurchaseOrder } from '@flyksoft/modules/screens/product/MainProductScreen/partials/ProductManagement/PurchaseOrder';
+import CombinedInventoryReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/CombinedInventoryReport/CombinedInventoryReport';
+import EmailMarkettingReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/EmailMarkettingReport/EmailMarkettingReport';
+import PendingShipmentReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/PendingShipmentReport/PendingShipmentReport';
+import SalesBrandReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesBrandReport/EmployeeSalesReport';
+import SalesTypeReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesTypeReport/SalesTypeReport';
+import TextMarkettingReport from '@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/TextMarkettingReport/TextMarkettingReport';
 import { ToDoList } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials';
 import { AddEditResource } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/AddEditResource';
 import { ResourceScreen } from '@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/Resources/ResourceScreen';
@@ -77,6 +83,13 @@ const PurchaseDetails = lazy(() => import('@flyksoft/modules/screens/reports/Mai
 const Refund = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/Refund/Refund'));
 const SalesForcastReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesForcastReport/SalesForcastReport'));
 const SalesReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/SalesReport/SalesReport'));
+const CustomerReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/CustomerReport/CustomerReport'));
+const LostCustomerReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/LostCustomerReport/LostCustomerReport'));
+
+const AppointmentSummaryReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/AppointmentSummaryReport/AppointmentSummaryReport'));
+const BookingPercentageReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/BookingPercentageReport/BookingPercentageReport'));
+const NoShowsReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/NoShowsReport/NoShowsReport'));
+const NewCustomerReport = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/NewCustomerReport/NewCustomerReport'));
 const ServiceSales = lazy(() => import('@flyksoft/modules/screens/reports/MainReportsScreen/partials/ReportManagement/partials/ServiceSales/ServiceSales'));
 const AddCategory = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/AddCategory/AddCategory'));
 const AddService = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/AddService/AddService'));
@@ -98,7 +111,6 @@ const ServiceLocation = lazy(() => import('@flyksoft/modules/screens/services/Ma
 const ServiceOnlineBooking = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceOnlineBooking/ServiceOnlineBooking'));
 const ServiceResources = lazy(() => import('@flyksoft/modules/screens/services/MainServicesScreen/partials/ServiceResources/ServiceResources'));
 const MainSettingScreen = lazy(() => import('@flyksoft/modules/screens/setting/MainSettingScreen/MainSettingScreen'));
-
 const AddBranch = lazy(() => import('@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddBranch/AddBranch'));
 const AddFormTemplate = lazy(() => import('@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddFormTemplate/AddFormTemplate'));
 const AddManualPackage = lazy(() => import('@flyksoft/modules/screens/setting/MainSettingScreen/partials/SettingManagement/AddManualPackage/AddManualPackage'));
@@ -1716,6 +1728,118 @@ export const ROUTES = {
     },
   },
 
+  REPORTS_CUSTOMER_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/customer-report',
+      href: accessRoutes('/reports/customer-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_LOST_CUSTOMER_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/customer-lost-report',
+      href: accessRoutes('/reports/customer-lost-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_EMAIL_MARKETTING_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/email-marketting-report',
+      href: accessRoutes('/reports/email-marketting-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_TEXT_MARKETTING_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/text-marketting-report',
+      href: accessRoutes('/reports/text-marketting-report'),
+      title: 'Report',
+    },
+  },
+
+
+  REPORTS_SALES_BRAND_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/sales-brand-report',
+      href: accessRoutes('/reports/sales-brand-report'),
+      title: 'Report',
+    },
+  },
+
+
+  REPORTS_SALES_TYPE_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/sales-type-report',
+      href: accessRoutes('/reports/sales-type-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_PENDING_SHIPMENT_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/pending-sales-report',
+      href: accessRoutes('/reports/pending-sales-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_COMBINED_INVENTORY_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/combined-inventory-report',
+      href: accessRoutes('/reports/combined-inventory-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_APPOINTMENT_SUMMARY_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/appointment-summary-report',
+      href: accessRoutes('/reports/appointment-summary-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_BOOKING_PERCENTAGE_REPORT: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/booking-percentage-report',
+      href: accessRoutes('/reports/booking-percentage-report'),
+      title: 'Report',
+    },
+  },
+
+  REPORTS_NO_SHOWS_CUSTOMER: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/no-shows-report',
+      href: accessRoutes('/reports/no-shows-report'),
+      title: 'Report',
+    },
+  },
+
+
+  REPORTS_NEW_CUSTOMER: {
+    main: {
+      icon: <SettingHomeSvg />,
+      path: '/reports/customer-new-report',
+      href: accessRoutes('/reports/customer-new-report'),
+      title: 'Report',
+    },
+  },
+
+
   REPORTS_SERVICE_SALES: {
     main: {
       icon: <SettingHomeSvg />,
@@ -2177,6 +2301,54 @@ export const router = createBrowserRouter(
                   element: <SalesReport />,
                 },
                 {
+                  path: defineRoutes(ROUTES.REPORTS_CUSTOMER_REPORT.main.path),
+                  element: <CustomerReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_LOST_CUSTOMER_REPORT.main.path),
+                  element: <LostCustomerReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_EMAIL_MARKETTING_REPORT.main.path),
+                  element: <EmailMarkettingReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_TEXT_MARKETTING_REPORT.main.path),
+                  element: <TextMarkettingReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_SALES_BRAND_REPORT.main.path),
+                  element: <SalesBrandReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_SALES_TYPE_REPORT.main.path),
+                  element: <SalesTypeReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_PENDING_SHIPMENT_REPORT.main.path),
+                  element: <PendingShipmentReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_COMBINED_INVENTORY_REPORT.main.path),
+                  element: <CombinedInventoryReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_APPOINTMENT_SUMMARY_REPORT.main.path),
+                  element: <AppointmentSummaryReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_BOOKING_PERCENTAGE_REPORT.main.path),
+                  element: <BookingPercentageReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_NO_SHOWS_CUSTOMER.main.path),
+                  element: <NoShowsReport />,
+                },
+                {
+                  path: defineRoutes(ROUTES.REPORTS_NEW_CUSTOMER.main.path),
+                  element: <NewCustomerReport />,
+                },
+                {
                   path: defineRoutes(ROUTES.REPORTS_SERVICE_SALES.main.path),
                   element: <ServiceSales />,
                 },
@@ -2600,7 +2772,7 @@ export const router = createBrowserRouter(
                       path: defineRoutes(
                         ROUTES.SETTING_FORM_TEMPLATE_NAME_FORM_CHANGE.main.path
                       ),
-                      element: <FormNameChange />,
+                      element: <FormNameChange onCancel={undefined} onChange={undefined} loading={undefined} />,
                     },
                     {
                       path: defineRoutes(
@@ -2613,14 +2785,14 @@ export const router = createBrowserRouter(
                         ROUTES.SETTING_FORM_TEMPLATE_PHONE_NUMBER_FORM_CHANGE
                           .main.path
                       ),
-                      element: <FormPhoneNumberChange />,
+                      element: <FormPhoneNumberChange loading={undefined} onCancel={undefined} onChange={undefined} />,
                     },
                     {
                       path: defineRoutes(
                         ROUTES.SETTING_FORM_TEMPLATE_ANSWER_FORM_CHANGE.main
                           .path
                       ),
-                      element: <FormAnswerChange />,
+                      element: <FormAnswerChange loading={undefined} onCancel={undefined} onChange={undefined} type={undefined} title={undefined} />,
                     },
                   ],
                 },
