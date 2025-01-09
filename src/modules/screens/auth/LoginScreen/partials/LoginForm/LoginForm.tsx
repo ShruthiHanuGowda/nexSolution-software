@@ -10,6 +10,8 @@ import {
 import { ROUTES } from '@flyksoft/routes/router';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import { useTheme } from '@mui/material/styles';
+import { useMediaQuery } from '@mui/system';
 import { useLoginMutation } from 'apis/Login/AuthApi';
 import { useAtom } from 'jotai';
 import { useState } from 'react';
@@ -24,7 +26,8 @@ export const LoginForm = () => {
   const [, setSuccess] = useAtom(globalSuccessAtom);
   const [loading, setLoading] = useAtom(localLoadingAtom);
   const navigate = useNavigate();
-
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
   const loginMutation = useLoginMutation();
 
 
@@ -57,7 +60,7 @@ export const LoginForm = () => {
       sx={{
         flex: 1,
         display: 'flex',
-        px: 6,
+        px: isSmallScreen ? 4 : 6,
         alignItems: 'center',
         justifyContent: 'center',
         flexDirection: 'column',

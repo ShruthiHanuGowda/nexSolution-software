@@ -32,7 +32,7 @@ export const pointSettingAtom = atom<IPointSetting>({
   enableUseForService: false,
   enableUseForDiscount: false,
   enableRewardAccordingBillAmount: false,
-  loyaltyAccordingToBillAmounts: [],
+  loyaltyAccordingToBillAmounts: { billAmount: 0, points: 0 },
   services: [],
   discounts: [],
 });
@@ -67,26 +67,12 @@ export const PointSetting = () => {
             id: Math.floor(Math.random() * 1000000).toString(),
           };
         }),
-        loyaltyAccordingToBillAmounts
-          : pointSettingDetail?.loyaltyAccordingToBillAmounts
-            ?.map((loyal) => {
-              return {
-                ...loyal,
-                id: Math.floor(Math.random() * 1000000).toString(),
-              };
-            }),
       });
     }
   }, [pointSettingDetail]);
 
 
   const handleSave = () => {
-    const dataloyalty = pointsSettingInfo.loyaltyAccordingToBillAmounts.map((loyal) => {
-      return {
-        points: loyal.points,
-        billAmount: loyal.billAmount,
-      };
-    });
     const dataservices = pointsSettingInfo.services.map((srv) => {
       return {
         points: srv.points,
@@ -101,7 +87,6 @@ export const PointSetting = () => {
     });
     addPointSetting({
       ...pointsSettingInfo,
-      loyaltyAccordingToBillAmounts: dataloyalty,
       services: dataservices,
       discounts: datadiscounts
     });

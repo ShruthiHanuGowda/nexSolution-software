@@ -1,8 +1,12 @@
+import { Box } from '@flyksoft/design';
+import { useTheme } from '@mui/material/styles';
+import { useMediaQuery } from '@mui/system';
 import { Outlet } from 'react-router-dom';
 
-import { Box } from '@flyksoft/design';
-
 const AuthLayout = () => {
+  const theme = useTheme();
+  const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
+
   return (
     <Box
       sx={{
@@ -18,7 +22,7 @@ const AuthLayout = () => {
         sx={{
           boxShadow: (theme) => theme.shadows[9],
           height: '90%',
-          width: '80%',
+          width: isSmallScreen ? '90%' : '80%',
           borderRadius: (theme) => theme.spacing(2.5),
           overflow: 'hidden',
         }}
@@ -30,3 +34,4 @@ const AuthLayout = () => {
 };
 
 export default AuthLayout;
+

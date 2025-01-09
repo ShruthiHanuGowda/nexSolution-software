@@ -84,10 +84,10 @@ export const PaymentDrawer = () => {
     return newObj;
   };
 
-  const handlePostInfo = () => {
+  const handlePostInfo = (customMethod?: Record<string, any>) => {
     // Filter out non-empty values from paymentInfo
     const filteredPaymentInfo = filterNonEmptyValues(paymentInfo);
-    updatePayInfo.mutate(filteredPaymentInfo, {
+    updatePayInfo.mutate({ ...filteredPaymentInfo, ...customMethod }, {
       onSuccess: () => {
         setAlert({
           open: true,
@@ -103,7 +103,6 @@ export const PaymentDrawer = () => {
       },
     });
   };
-
 
   useEffect(() => {
     if (invoiceDetails) {
@@ -155,6 +154,7 @@ export const PaymentDrawer = () => {
           Number(remainingBalance) <= 0) ||
         Number(invoiceDetails?.grandTotal ?? '0') === 0
       ) {
+
         firstUpdate.current = true;
         handlePostInfo();
         return;
@@ -176,6 +176,7 @@ export const PaymentDrawer = () => {
       setAmountValue(parseFloat(remainingBalance).toFixed(2));
     }
   }, [remainingBalance]);
+
 
   if (isLoading) return <Loading />;
 
@@ -397,7 +398,7 @@ export const PaymentDrawer = () => {
                           {t('Gift card')}
                         </Typography>
                         <Typography sx={{ fontSize: '14px', fontWeight: '500' }}>
-                          {paymentInfo.giftCard.balance}
+                          {parseFloat(paymentInfo.giftCard.balance).toFixed(2)}
                         </Typography>
                       </Box>
                     )}
@@ -476,7 +477,7 @@ export const PaymentDrawer = () => {
                   onCancel={() => setGiftCart(false)}
                   remainingBalance={remainingBalance}
                   customerId={invoiceDetails?.customer?.id}
-                handlePostInfo={handlePostInfo}
+                  handlePostInfo={handlePostInfo}
                 />
 
               ) : openSelf ? (

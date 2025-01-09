@@ -24,7 +24,6 @@ export interface IDiscountPoint {
 export interface ILoyaltyPoint {
     billAmount: number;
     points: number;
-    id: string;
 }
 
 export interface IPointSetting {
@@ -32,7 +31,7 @@ export interface IPointSetting {
     enableUseForService: boolean;
     enableUseForDiscount: boolean;
     enableRewardAccordingBillAmount: boolean,
-    loyaltyAccordingToBillAmounts: ILoyaltyPoint[],
+    loyaltyAccordingToBillAmounts: ILoyaltyPoint,
     services: IServicePoint[],
     discounts: IDiscountPoint[]
 }

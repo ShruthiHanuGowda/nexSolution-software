@@ -201,6 +201,7 @@ const MainAppointmentScreen = () => {
     appointmentFilter.endDate
   );
 
+
   useEffect(() => {
     // Add a delay before calling updateSize
     const timer = setTimeout(() => {
@@ -430,6 +431,8 @@ const MainAppointmentScreen = () => {
     });
   };
   function renderEventContent(eventInfo) {
+    // const isWorkingHour = eventInfo.event.extendedProps.workingHour === false;
+
     const isWorkingHour1 = eventInfo.event.extendedProps.workingHour === false;
 
     // If it's a working hour event (background), don't render any content
@@ -453,10 +456,11 @@ const MainAppointmentScreen = () => {
       return null;
     }
     const view = eventInfo.view.type;
+
+
     if (agenda) {
       return (
         <Box
-
           sx={{
             display: 'flex',
             p: 1,
@@ -553,6 +557,7 @@ const MainAppointmentScreen = () => {
             pointerEvents: eventInfo?.event?.extendedProps?.eventId == "preview" ? "none" : "all"
           }}
         >
+
           {!eventInfo.event.extendedProps.block && (
             <Avatar
               sx={{
@@ -568,6 +573,7 @@ const MainAppointmentScreen = () => {
     } else if (view === 'timeGridWeek') {
       return (
         <>
+
           {appointmentFilter?.employeeIds?.length !== 1 ? (
             <Box
               sx={{
@@ -930,7 +936,6 @@ const MainAppointmentScreen = () => {
   };
   const createEvents = (item) => {
     if (!item) return [];
-
     const services = item.services || [];
     const timeBlocks = item.timeBlocks || [];
     return [
@@ -960,6 +965,7 @@ const MainAppointmentScreen = () => {
           customer: service.customer.name,
           customerImage: service.customer.image,
           employeeId: item?.employee?.id,
+          workingHours: item?.employee?.workingHours,
           service: service.service,
           eventId: service.id,
           date: service?.date,
@@ -989,9 +995,7 @@ const MainAppointmentScreen = () => {
     ];
   };
 
-
   useEffect(() => {
-
     if (!selectedDate) {
       return;
     }
@@ -1066,6 +1070,17 @@ const MainAppointmentScreen = () => {
     );
   }
 
+  type WorkingHoursType = {
+    times: Array<any>;
+    isNotWorking: boolean;
+    date: string; // ISO date string
+    reason: string | null;
+  };
+  const getTodayWorkingHours = (list?: any): WorkingHoursType | undefined => {
+    const today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+    return list?.find(item => item.date === today);
+  };
+
   return (
     <>
       <Box
@@ -1095,7 +1110,6 @@ const MainAppointmentScreen = () => {
         />
         <Box
           sx={{
-            // display: inView ? 'none' : 'flex',
             display: 'flex',
             width: '100%',
             justifyContent: 'space-around',
@@ -1105,6 +1119,7 @@ const MainAppointmentScreen = () => {
             zIndex: 100,
             backgroundColor: '#f7f7f9',
             paddingLeft: currentView == "dayGridMonth" ? 0 : '50px',
+            paddingRight: currentView == "dayGridMonth" ? 0 : '12px',
           }}
         >
           {(currentView == 'timeGridDay' ? employees : employees?.slice(0))?.map((item) => (
@@ -1129,6 +1144,22 @@ const MainAppointmentScreen = () => {
               <Body2 sx={{ fontSize: '16px', fontWeight: 500, width: '100%', overflow: 'hidden', textWrap: 'nowrap', textAlign: 'center' }}>
                 {item?.name}
               </Body2>
+              {getTodayWorkingHours(item?.workingHours)?.isNotWorking &&
+                <Body2
+                  sx={{
+                    fontSize: '14px',
+                    fontWeight: 500,
+                    width: '100%',
+                    overflow: 'hidden',
+                    textWrap: 'wrap',
+                    textAlign: 'center',
+                    position: 'absolute',
+                    top: '140%',
+                    color: '#e34545',
+                    textTransform: 'capitalize'
+                  }}>
+                  {getTodayWorkingHours(item?.workingHours)?.reason || "other"}
+                </Body2>}
             </AvatarsWrapper>
           ))}
         </Box>
@@ -1165,7 +1196,7 @@ const MainAppointmentScreen = () => {
               const businessHoursEvents = createBusinessHoursEvents(
                 item.employee
               );
-              // const preview = [];
+
               const preview = appointmentPreview.filter(preview => item.employee?.id == preview.employeeId).map(preview => {
                 return ({
                   id: "preview" + preview.startAt,
@@ -1185,6 +1216,7 @@ const MainAppointmentScreen = () => {
                   },
                 });
               });
+
               return (
                 <StyledBox
                   className={
@@ -1240,7 +1272,6 @@ const MainAppointmentScreen = () => {
                     datesSet={(dateInfo) => {
                       const viewDate = new Date(dateInfo.start);
                       const viewDayOfWeek = viewDate.getDay();
-
                       const { slotMinTime, slotMaxTime } =
                         getWorkingHoursForDay(
                           viewDayOfWeek,
@@ -1250,6 +1281,7 @@ const MainAppointmentScreen = () => {
                         'slotMinTime',
                         slotMinTime
                       );
+
                       dateInfo.view.calendar.setOption(
                         'slotMaxTime',
                         slotMaxTime
@@ -1293,6 +1325,7 @@ const MainAppointmentScreen = () => {
                             >
                               {weekday}
                             </div>
+
                           </div>
                         );
                       } else if (view === 'timeGridDay') {
@@ -1302,10 +1335,13 @@ const MainAppointmentScreen = () => {
                           lang,
                           options
                         ).format(date);
-                        return dateString;
+                        return <div style={{ fontSize: '14px', fontWeight: '500' }}>
+                          {dateString}
+                        </div>;
                       } else {
                         return args.text;
                       }
+
                     }}
                   />
                 </StyledBox>

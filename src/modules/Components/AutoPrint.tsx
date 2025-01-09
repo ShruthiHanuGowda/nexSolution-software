@@ -15,7 +15,6 @@ const AutoPrint = () => {
         return null;
     }
 
-    console.log('ccc', invoiceDetails)
     return <SendPrintModal open={!!invoiceId} onClose={() => setInvoiceId(undefined)} invoiceDetails={invoiceDetails} />
 }
 

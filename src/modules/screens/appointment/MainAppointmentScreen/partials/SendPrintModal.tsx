@@ -21,6 +21,7 @@ import { useGetReceiptOptions } from 'apis/settings/receipt/receiptApi';
 import { formatDate, get24HourTimeFromISOString } from 'helpers/date';
 import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next'; // Add this import
+import QRCode from "react-qr-code";
 import { useReactToPrint } from 'react-to-print';
 
 interface SendPrintModalProps {
@@ -954,6 +955,14 @@ export const SendPrintModal = ({ open, onClose, invoiceDetails, hidden }: SendPr
                       </div>
                     </TableContainer>
                   </Box>
+                </Box>
+                <Box style={{ height: "auto", margin: "10px auto 0", maxWidth: 80, width: "100%" }}>
+                  <QRCode
+                    size={300}
+                    style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                    value={invoiceDetails?.qrLink}
+                    viewBox={`0 0 256 256`}
+                  />
                 </Box>
               </Box>
             </Box>

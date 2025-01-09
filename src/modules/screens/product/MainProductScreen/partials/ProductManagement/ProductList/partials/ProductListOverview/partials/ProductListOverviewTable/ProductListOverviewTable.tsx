@@ -2,7 +2,7 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useDeleteProduct, useGetProducts } from 'apis/Product/ProductApi';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
@@ -31,12 +31,22 @@ export const ProductListOverviewTable = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [productFilter, setProductFilter] = useAtom(productQuerySearch);
+  const [debouncedQuery, setDebouncedQuery] = useState(productFilter?.query);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(productFilter?.query);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [productFilter?.query]);
+
 
   const { data: products, isLoading } = useGetProducts(
     productFilter?.vendor,
     productFilter?.category,
     productFilter?.sortBy,
-    productFilter?.query,
+    debouncedQuery,
     productFilter?.page ?? 1,
     productFilter?.itemCount ?? 100
   );
