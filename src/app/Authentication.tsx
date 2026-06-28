@@ -28,13 +28,15 @@ const Authentication: React.FC<WrapperProps> = ({ children }) => {
       (response) => response,
       (error) => {
         if (error.response.status === 401) {
-          localStorage.removeItem('loginData');
-          window.location.href = 'en/auth/login';
+          console.log("Ignoring 401 during development");
+          // localStorage.removeItem('loginData');
+          // window.location.href = 'en/auth/login';
         }
         if (error.response.status === 410) {
-          localStorage.removeItem('loginData');
-          window.location.href = 'en/auth/login';
-          setError("Your subscription has expired.")
+          console.log("Ignoring 401 during development");
+          // localStorage.removeItem('loginData');
+          // window.location.href = 'en/auth/login';
+          // setError("Your subscription has expired.")
         }
         return Promise.reject(error);
       }

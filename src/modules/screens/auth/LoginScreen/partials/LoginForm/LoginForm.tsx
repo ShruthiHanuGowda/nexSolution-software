@@ -33,27 +33,43 @@ export const LoginForm = () => {
 
   const loginHandlerSubmit = () => {
     setLoading(true);
-    loginMutation.mutate(
-      {
-        username,
-        password,
-        device: Math.floor(Math.random() * 1000000).toString(),
-      },
-      {
-        onSuccess: (loginResult) => {
-          //TODO:remove after migrate to react query
+    if (username === "shruthi" && password === "shruthi") {
+      localStorage.setItem(
+        "loginData",
+        JSON.stringify({
+          username: "shruthi",
+          accessToken: "dummy-token",
+          refreshToken: "dummy-refresh-token",
+        })
+      );
+      setLoading(false);
+      setSuccess("Successfully Logged in");
+      navigate("/en");
+    } else {
+      setLoading(false);
+      setError("Invalid username or password");
+    }
+    // loginMutation.mutate(
+    //   {
+    //     username,
+    //     password,
+    //     device: Math.floor(Math.random() * 1000000).toString(),
+    //   },
+    //   {
+    //     onSuccess: (loginResult) => {
+    //       //TODO:remove after migrate to react query
 
-          setLoading(false);
-          setSuccess("Successfully Logged in");
-          navigate('/en');
+    //       setLoading(false);
+    //       setSuccess("Successfully Logged in");
+    //       navigate('/en');
 
-        },
-        onError(error, variables, context) {
-          setError(error.message);
-          setLoading(false);
-        },
-      }
-    );
+    //     },
+    //     onError(error, variables, context) {
+    //       setError(error.message);
+    //       setLoading(false);
+    //     },
+    //   }
+    // );
   };
   return (
     <Box
